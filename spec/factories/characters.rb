@@ -2,6 +2,6 @@
 
 FactoryBot.define do
   factory :character do
-    name { Faker::Games::ElderScrolls.unique.name }
+    sequence(:name) { |n| "Character #{n}" }
   end
 end

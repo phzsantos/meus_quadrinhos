@@ -2,6 +2,6 @@
 
 FactoryBot.define do
   factory :author do
-    name { Faker::Book.author }
+    sequence(:name) { |n| "Author #{n}" }
   end
 end
