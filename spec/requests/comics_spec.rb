@@ -486,11 +486,31 @@ RSpec.describe("Comics", type: :request) do
 
       context "with invalid parameters" do
         it "does not update and renders edit" do
+          comic.cover_image.attach(
+            io: File.open(Rails.root.join("spec/fixtures/files/test-cover.jpg")),
+            filename: "test-cover.jpg",
+            content_type: "image/jpeg",
+          )
+
           patch comic_path(comic), params: {
             comic: { title: "" },
           }
 
           expect(response).to(have_http_status(:unprocessable_content))
+          expect(comic.reload.title).not_to(eq(""))
+        end
+
+        it "does not update and returns errors as json" do
+          comic.cover_image.attach(
+            io: File.open(Rails.root.join("spec/fixtures/files/test-cover.jpg")),
+            filename: "test-cover.jpg",
+            content_type: "image/jpeg",
+          )
+
+          patch(comic_path(comic), params: { comic: { title: "" } }, as: :json)
+
+          expect(response).to(have_http_status(:unprocessable_content))
+          expect(response.parsed_body).to(have_key("title"))
           expect(comic.reload.title).not_to(eq(""))
         end
 
