@@ -3,6 +3,31 @@
 require "rails_helper"
 
 RSpec.describe(ApplicationHelper, type: :helper) do
+  describe "#visible_comics_count" do
+    let(:user) { create(:user) }
+
+    before do
+      allow(helper).to(receive(:current_user).and_return(user))
+    end
+
+    it "uses the preloaded visible_comics_count when present" do
+      author = create(:author)
+      visible_comic = create(:comic, authors: [author])
+      create(:user_comic, user: user, comic: visible_comic)
+      counted = Author.with_visible_comics_count(user).find(author.id)
+
+      expect(helper.visible_comics_count(counted)).to(eq(1))
+    end
+
+    it "falls back to counting visible comics when the attribute is absent" do
+      author = create(:author)
+      visible_comic = create(:comic, authors: [author])
+      create(:user_comic, user: user, comic: visible_comic)
+
+      expect(helper.visible_comics_count(author)).to(eq(1))
+    end
+  end
+
   describe "#page_title" do
     context "on show, edit, and update with a named record" do
       it "uses the record name on show" do
