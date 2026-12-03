@@ -5,7 +5,7 @@ class AuthorsController < ApplicationController
   before_action :require_admin!, except: [:index, :show]
   before_action :set_author, only: [:show, :edit, :update, :destroy]
 
-  # GET /authors or /authors.json
+  # GET /authors
   def index
     @authors = Author.with_comics_visible_to(current_user)
       .matching_query(params[:q])
@@ -15,7 +15,7 @@ class AuthorsController < ApplicationController
       .per(20)
   end
 
-  # GET /authors/1 or /authors/1.json
+  # GET /authors/1
   def show
     @comics = @author.comics.visible_to(current_user)
       .with_attached_cover_image
@@ -40,35 +40,27 @@ class AuthorsController < ApplicationController
     render(json: authors.map { |author| export_author(author) })
   end
 
-  # POST /authors or /authors.json
+  # POST /authors
   def create
     @author = Author.new(author_params)
 
-    respond_to do |format|
-      if @author.save
-        format.html { redirect_to(@author, notice: "Autor criado com sucesso.") }
-        format.json { render(:show, status: :created, location: @author) }
-      else
-        format.html { render(:new, status: :unprocessable_content) }
-        format.json { render(json: @author.errors, status: :unprocessable_content) }
-      end
+    if @author.save
+      redirect_to(@author, notice: "Autor criado com sucesso.")
+    else
+      render(:new, status: :unprocessable_content)
     end
   end
 
-  # PATCH/PUT /authors/1 or /authors/1.json
+  # PATCH/PUT /authors/1
   def update
-    respond_to do |format|
-      if @author.update(author_params)
-        format.html { redirect_to(@author, notice: "Autor atualizado com sucesso.", status: :see_other) }
-        format.json { render(:show, status: :ok, location: @author) }
-      else
-        format.html { render(:edit, status: :unprocessable_content) }
-        format.json { render(json: @author.errors, status: :unprocessable_content) }
-      end
+    if @author.update(author_params)
+      redirect_to(@author, notice: "Autor atualizado com sucesso.", status: :see_other)
+    else
+      render(:edit, status: :unprocessable_content)
     end
   end
 
-  # DELETE /authors/1 or /authors/1.json
+  # DELETE /authors/1
   def destroy
     if @author.destroy
       redirect_to(
