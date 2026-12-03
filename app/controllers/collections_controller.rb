@@ -5,7 +5,7 @@ class CollectionsController < ApplicationController
   before_action :require_admin!, except: [:index, :show]
   before_action :set_collection, only: [:show, :edit, :update, :destroy]
 
-  # GET /collections or /collections.json
+  # GET /collections
   def index
     @collections = Collection.with_comics_visible_to(current_user)
       .matching_query(params[:q])
@@ -15,7 +15,7 @@ class CollectionsController < ApplicationController
       .per(20)
   end
 
-  # GET /collections/1 or /collections/1.json
+  # GET /collections/1
   def show
     @comics = @collection.comics.visible_to(current_user)
       .with_attached_cover_image
@@ -40,42 +40,31 @@ class CollectionsController < ApplicationController
     render(json: collections.map { |collection| export_collection(collection) })
   end
 
-  # POST /collections or /collections.json
+  # POST /collections
   def create
     @collection = Collection.new(collection_params)
 
-    respond_to do |format|
-      if @collection.save
-        format.html { redirect_to(@collection, notice: "Coleção criada com sucesso.") }
-        format.json { render(:show, status: :created, location: @collection) }
-      else
-        format.html { render(:new, status: :unprocessable_content) }
-        format.json { render(json: @collection.errors, status: :unprocessable_content) }
-      end
+    if @collection.save
+      redirect_to(@collection, notice: "Coleção criada com sucesso.")
+    else
+      render(:new, status: :unprocessable_content)
     end
   end
 
-  # PATCH/PUT /collections/1 or /collections/1.json
+  # PATCH/PUT /collections/1
   def update
-    respond_to do |format|
-      if @collection.update(collection_params)
-        format.html { redirect_to(@collection, notice: "Coleção atualizada com sucesso.", status: :see_other) }
-        format.json { render(:show, status: :ok, location: @collection) }
-      else
-        format.html { render(:edit, status: :unprocessable_content) }
-        format.json { render(json: @collection.errors, status: :unprocessable_content) }
-      end
+    if @collection.update(collection_params)
+      redirect_to(@collection, notice: "Coleção atualizada com sucesso.", status: :see_other)
+    else
+      render(:edit, status: :unprocessable_content)
     end
   end
 
-  # DELETE /collections/1 or /collections/1.json
+  # DELETE /collections/1
   def destroy
     @collection.destroy!
 
-    respond_to do |format|
-      format.html { redirect_to(collections_path, notice: "Coleção foi deletada com sucesso.", status: :see_other) }
-      format.json { head(:no_content) }
-    end
+    redirect_to(collections_path, notice: "Coleção foi deletada com sucesso.", status: :see_other)
   end
 
   private
