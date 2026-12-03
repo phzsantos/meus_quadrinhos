@@ -5,7 +5,7 @@ class BookBindingsController < ApplicationController
   before_action :require_admin!, except: [:index, :show]
   before_action :set_book_binding, only: [:show, :edit, :update, :destroy]
 
-  # GET /book_bindings or /book_bindings.json
+  # GET /book_bindings
   def index
     @book_bindings = BookBinding.with_comics_visible_to(current_user)
       .matching_query(params[:q])
@@ -15,7 +15,7 @@ class BookBindingsController < ApplicationController
       .per(20)
   end
 
-  # GET /book_bindings/1 or /book_bindings/1.json
+  # GET /book_bindings/1
   def show
     @comics = @book_binding.comics.visible_to(current_user)
       .with_attached_cover_image
@@ -40,35 +40,27 @@ class BookBindingsController < ApplicationController
     render(json: book_bindings.map { |book_binding| export_book_binding(book_binding) })
   end
 
-  # POST /book_bindings or /book_bindings.json
+  # POST /book_bindings
   def create
     @book_binding = BookBinding.new(book_binding_params)
 
-    respond_to do |format|
-      if @book_binding.save
-        format.html { redirect_to(@book_binding, notice: "Encadernação criada com sucesso.") }
-        format.json { render(:show, status: :created, location: @book_binding) }
-      else
-        format.html { render(:new, status: :unprocessable_content) }
-        format.json { render(json: @book_binding.errors, status: :unprocessable_content) }
-      end
+    if @book_binding.save
+      redirect_to(@book_binding, notice: "Encadernação criada com sucesso.")
+    else
+      render(:new, status: :unprocessable_content)
     end
   end
 
-  # PATCH/PUT /book_bindings/1 or /book_bindings/1.json
+  # PATCH/PUT /book_bindings/1
   def update
-    respond_to do |format|
-      if @book_binding.update(book_binding_params)
-        format.html { redirect_to(@book_binding, notice: "Encadernação atualizada com sucesso.", status: :see_other) }
-        format.json { render(:show, status: :ok, location: @book_binding) }
-      else
-        format.html { render(:edit, status: :unprocessable_content) }
-        format.json { render(json: @book_binding.errors, status: :unprocessable_content) }
-      end
+    if @book_binding.update(book_binding_params)
+      redirect_to(@book_binding, notice: "Encadernação atualizada com sucesso.", status: :see_other)
+    else
+      render(:edit, status: :unprocessable_content)
     end
   end
 
-  # DELETE /book_bindings/1 or /book_bindings/1.json
+  # DELETE /book_bindings/1
   def destroy
     if @book_binding.destroy
       redirect_to(
