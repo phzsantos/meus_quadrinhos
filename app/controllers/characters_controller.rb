@@ -5,7 +5,7 @@ class CharactersController < ApplicationController
   before_action :require_admin!, except: [:index, :show]
   before_action :set_character, only: [:show, :edit, :update, :destroy]
 
-  # GET /characters or /characters.json
+  # GET /characters
   def index
     @characters = Character.with_comics_visible_to(current_user)
       .matching_query(params[:q])
@@ -15,7 +15,7 @@ class CharactersController < ApplicationController
       .per(20)
   end
 
-  # GET /characters/1 or /characters/1.json
+  # GET /characters/1
   def show
     @comics = @character.comics.visible_to(current_user)
       .with_attached_cover_image
@@ -40,35 +40,27 @@ class CharactersController < ApplicationController
     render(json: characters.map { |character| export_character(character) })
   end
 
-  # POST /characters or /characters.json
+  # POST /characters
   def create
     @character = Character.new(character_params)
 
-    respond_to do |format|
-      if @character.save
-        format.html { redirect_to(@character, notice: "Personagem criado com sucesso.") }
-        format.json { render(:show, status: :created, location: @character) }
-      else
-        format.html { render(:new, status: :unprocessable_content) }
-        format.json { render(json: @character.errors, status: :unprocessable_content) }
-      end
+    if @character.save
+      redirect_to(@character, notice: "Personagem criado com sucesso.")
+    else
+      render(:new, status: :unprocessable_content)
     end
   end
 
-  # PATCH/PUT /characters/1 or /characters/1.json
+  # PATCH/PUT /characters/1
   def update
-    respond_to do |format|
-      if @character.update(character_params)
-        format.html { redirect_to(@character, notice: "Personagem atualizado com sucesso.", status: :see_other) }
-        format.json { render(:show, status: :ok, location: @character) }
-      else
-        format.html { render(:edit, status: :unprocessable_content) }
-        format.json { render(json: @character.errors, status: :unprocessable_content) }
-      end
+    if @character.update(character_params)
+      redirect_to(@character, notice: "Personagem atualizado com sucesso.", status: :see_other)
+    else
+      render(:edit, status: :unprocessable_content)
     end
   end
 
-  # DELETE /characters/1 or /characters/1.json
+  # DELETE /characters/1
   def destroy
     if @character.destroy
       redirect_to(
