@@ -5,7 +5,7 @@ class PublicationTypesController < ApplicationController
   before_action :require_admin!, except: [:index, :show]
   before_action :set_publication_type, only: [:show, :edit, :update, :destroy]
 
-  # GET /publication_types or /publication_types.json
+  # GET /publication_types
   def index
     @publication_types = PublicationType.with_comics_visible_to(current_user)
       .matching_query(params[:q])
@@ -15,7 +15,7 @@ class PublicationTypesController < ApplicationController
       .per(20)
   end
 
-  # GET /publication_types/1 or /publication_types/1.json
+  # GET /publication_types/1
   def show
     @comics = @publication_type.comics.visible_to(current_user)
       .with_attached_cover_image
@@ -40,35 +40,27 @@ class PublicationTypesController < ApplicationController
     render(json: publication_types.map { |publication_type| export_publication_type(publication_type) })
   end
 
-  # POST /publication_types or /publication_types.json
+  # POST /publication_types
   def create
     @publication_type = PublicationType.new(publication_type_params)
 
-    respond_to do |format|
-      if @publication_type.save
-        format.html { redirect_to(@publication_type, notice: "Tipo de HQ criado com sucesso.") }
-        format.json { render(:show, status: :created, location: @publication_type) }
-      else
-        format.html { render(:new, status: :unprocessable_content) }
-        format.json { render(json: @publication_type.errors, status: :unprocessable_content) }
-      end
+    if @publication_type.save
+      redirect_to(@publication_type, notice: "Tipo de HQ criado com sucesso.")
+    else
+      render(:new, status: :unprocessable_content)
     end
   end
 
-  # PATCH/PUT /publication_types/1 or /publication_types/1.json
+  # PATCH/PUT /publication_types/1
   def update
-    respond_to do |format|
-      if @publication_type.update(publication_type_params)
-        format.html { redirect_to(@publication_type, notice: "Tipo de HQ atualizado com sucesso.", status: :see_other) }
-        format.json { render(:show, status: :ok, location: @publication_type) }
-      else
-        format.html { render(:edit, status: :unprocessable_content) }
-        format.json { render(json: @publication_type.errors, status: :unprocessable_content) }
-      end
+    if @publication_type.update(publication_type_params)
+      redirect_to(@publication_type, notice: "Tipo de HQ atualizado com sucesso.", status: :see_other)
+    else
+      render(:edit, status: :unprocessable_content)
     end
   end
 
-  # DELETE /publication_types/1 or /publication_types/1.json
+  # DELETE /publication_types/1
   def destroy
     if @publication_type.destroy
       redirect_to(
