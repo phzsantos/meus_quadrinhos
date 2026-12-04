@@ -7,7 +7,7 @@ class ComicsController < ApplicationController
   before_action :require_admin!, except: [:index, :show, :browse, :export]
   before_action :set_comic, only: [:show, :edit, :update, :destroy]
 
-  # GET /comics or /comics.json
+  # GET /comics
   def index
     comics = Comic.where(id: Comic.visible_to(current_user).select(:id))
       .matching_query(params[:q])
@@ -34,7 +34,7 @@ class ComicsController < ApplicationController
       .order(:title, :issue_number)
   end
 
-  # GET /comics/1 or /comics/1.json
+  # GET /comics/1
   def show
   end
 
@@ -64,7 +64,7 @@ class ComicsController < ApplicationController
     render(json: comics.map { |comic| export_comic(comic) })
   end
 
-  # POST /comics or /comics.json
+  # POST /comics
   def create
     @comic = Comic.new(comic_params)
     assign_current_user_to_readings(@comic)
@@ -77,19 +77,15 @@ class ComicsController < ApplicationController
 
     @comic.cover_image.attach(comic_params[:cover_image])
 
-    respond_to do |format|
-      if @comic.save
-        current_user.user_comics.find_or_create_by!(comic: @comic)
-        format.html { redirect_to(@comic, notice: "Quadrinho criado com sucesso.") }
-        format.json { render(:show, status: :created, location: @comic) }
-      else
-        format.html { render(:new, status: :unprocessable_content) }
-        format.json { render(json: @comic.errors, status: :unprocessable_content) }
-      end
+    if @comic.save
+      current_user.user_comics.find_or_create_by!(comic: @comic)
+      redirect_to(@comic, notice: "Quadrinho criado com sucesso.")
+    else
+      render(:new, status: :unprocessable_content)
     end
   end
 
-  # PATCH/PUT /comics/1 or /comics/1.json
+  # PATCH/PUT /comics/1
   def update
     if comic_params[:cover_image].blank? && !@comic.cover_image.attached?
       @comic.errors.add(:cover_image, :blank)
@@ -105,25 +101,18 @@ class ComicsController < ApplicationController
       raise ActiveRecord::Rollback unless saved
     end
 
-    respond_to do |format|
-      if saved
-        format.html { redirect_to(@comic, notice: "Quadrinho atualizado com sucesso.", status: :see_other) }
-        format.json { render(:show, status: :ok, location: @comic) }
-      else
-        format.html { render(:edit, status: :unprocessable_content) }
-        format.json { render(json: @comic.errors, status: :unprocessable_content) }
-      end
+    if saved
+      redirect_to(@comic, notice: "Quadrinho atualizado com sucesso.", status: :see_other)
+    else
+      render(:edit, status: :unprocessable_content)
     end
   end
 
-  # DELETE /comics/1 or /comics/1.json
+  # DELETE /comics/1
   def destroy
     @comic.destroy!
 
-    respond_to do |format|
-      format.html { redirect_to(comics_path, notice: "Quadrinho foi deletado com sucesso.", status: :see_other) }
-      format.json { head(:no_content) }
-    end
+    redirect_to(comics_path, notice: "Quadrinho foi deletado com sucesso.", status: :see_other)
   end
 
   private
