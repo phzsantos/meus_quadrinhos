@@ -58,6 +58,7 @@ class ComicsController < ApplicationController
         :authors,
         :characters,
         :readings,
+        :user_comics,
       )
       .order(:created_at)
 
