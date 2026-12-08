@@ -101,8 +101,7 @@ export default class extends Controller {
           [valueAxis]: {
             beginAtZero: true,
             ticks: {
-              stepSize: 1,
-              callback: (value) => value,
+              callback: (value) => Number.isInteger(value) ? value : null,
               color: "#000000"
             },
             title: {
