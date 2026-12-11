@@ -76,8 +76,6 @@ class ComicsController < ApplicationController
       return render(:new, status: :unprocessable_content)
     end
 
-    @comic.cover_image.attach(comic_params[:cover_image])
-
     if @comic.save
       current_user.user_comics.find_or_create_by!(comic: @comic)
       redirect_to(@comic, notice: "Quadrinho criado com sucesso.")
