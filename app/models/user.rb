@@ -13,6 +13,6 @@ class User < ApplicationRecord
   has_many :owned_comics, through: :user_comics, source: :comic
   has_many :readings, dependent: :destroy
 
-  validates :username, presence: true, uniqueness: true
+  validates :username, presence: true
   attribute :admin, :boolean, default: false
 end

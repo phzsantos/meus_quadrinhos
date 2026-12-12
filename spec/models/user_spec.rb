@@ -14,7 +14,12 @@ RSpec.describe(User, type: :model) do
   describe "validations" do
     it { is_expected.to(validate_presence_of(:username)) }
 
-    it { is_expected.to(validate_uniqueness_of(:username)) }
+    it "allows duplicate usernames" do
+      create(:user, username: "teste")
+      duplicate = build(:user, username: "teste")
+
+      expect(duplicate).to(be_valid)
+    end
 
     it { is_expected.to(validate_presence_of(:email)) }
 
