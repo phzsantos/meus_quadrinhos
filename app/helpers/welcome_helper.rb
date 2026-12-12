@@ -31,11 +31,11 @@ module WelcomeHelper
   def reading_activity_summary(total)
     case total
     when 0
-      safe_join([tag.strong("Nenhum"), " quadrinho lido no último ano"])
+      safe_join([tag.strong("Nenhuma"), " leitura no último ano"])
     when 1
-      safe_join([tag.strong(1), " quadrinho lido no último ano"])
+      safe_join([tag.strong(1), " leitura no último ano"])
     else
-      safe_join([tag.strong(total), " quadrinhos lidos no último ano"])
+      safe_join([tag.strong(total), " leituras no último ano"])
     end
   end
 
@@ -45,11 +45,11 @@ module WelcomeHelper
 
     case day[:count]
     when 0
-      safe_join([tag.strong("Nenhum"), " quadrinho lido em ", formatted])
+      safe_join([tag.strong("Nenhuma"), " leitura em ", formatted])
     when 1
-      safe_join([tag.strong(1), " quadrinho lido em ", formatted])
+      safe_join([tag.strong(1), " leitura em ", formatted])
     else
-      safe_join([tag.strong(day[:count]), " quadrinhos lidos em ", formatted])
+      safe_join([tag.strong(day[:count]), " leituras em ", formatted])
     end
   end
 end

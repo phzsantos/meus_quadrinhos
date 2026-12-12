@@ -115,9 +115,9 @@ RSpec.describe("Welcome", type: :request) do
     it "renders the reading activity graph" do
       get root_path
 
-      expect(response.body).to(include("<strong>3</strong> quadrinhos lidos no último ano"))
+      expect(response.body).to(include("<strong>3</strong> leituras no último ano"))
       expect(response.body).to(include("contribution-cell is-read"))
-      expect(response.body).to(include("<strong>1</strong> quadrinho lido em 12 de outubro de 2026"))
+      expect(response.body).to(include("<strong>1</strong> leitura em 12 de outubro de 2026"))
     end
 
     it "calls the dashboard organizer" do
