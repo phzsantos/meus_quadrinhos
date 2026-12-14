@@ -2,6 +2,8 @@
 
 require "simplecov"
 SimpleCov.start("rails") do
+  add_group "Services", "app/services"
+
   add_filter "/spec/"
   add_filter "/config/"
   add_filter "/vendor/"
