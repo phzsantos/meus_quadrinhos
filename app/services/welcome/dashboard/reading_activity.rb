@@ -4,7 +4,7 @@ module Welcome
   module Dashboard
     class ReadingActivity
       include Interactor
-      include UserScopedReadings
+      include DashboardData
 
       MIN_LABEL_GAP = 3
 
@@ -26,13 +26,11 @@ module Welcome
       end
 
       def counts_by_date(grid_start, today)
-        readings_scope
-          .where(read_at: grid_start..today)
-          .group(:read_at)
-          .count
-          .each_with_object({}) do |(date, count), grouped|
-            grouped[date.to_date] = count
-          end
+        dashboard_readings.each_with_object(Hash.new(0)) do |reading, grouped|
+          next unless reading.read_at.between?(grid_start, today)
+
+          grouped[reading.read_at] += 1
+        end
       end
 
       def weeks_for(grid_start, today, counts)

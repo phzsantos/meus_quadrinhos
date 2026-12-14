@@ -4,16 +4,10 @@ module Welcome
   module Dashboard
     class ComicsReadByMonth
       include Interactor
-      include UserScopedReadings
+      include DashboardData
 
       def call
-        scope = readings_scope.where.not(read_at: nil)
-
-        if context.start_date.present?
-          scope = scope.where(read_at: context.start_date..context.end_date)
-        end
-
-        grouped = scope.group_by { |r| r.read_at.beginning_of_month }
+        grouped = period_readings.group_by { |r| r.read_at.beginning_of_month }
 
         months = grouped.keys.sort
 

@@ -4,15 +4,17 @@ module Welcome
   module Dashboard
     class CollectionStatistics
       include Interactor
+      include DashboardData
 
       def call
-        owned_comics = context.user.owned_comics
-        read_comic_ids = context.user.readings.where.not(read_at: nil).select(:comic_id)
+        read_comic_ids = dashboard_readings.map(&:comic_id).to_set
 
-        context.total_collection_comics = owned_comics.count
-        context.total_unread_comics = owned_comics.where.not(id: read_comic_ids).count
-        context.total_collection_pages = owned_comics.sum(:page_count)
-        context.total_collection_stories = owned_comics.sum(:story_count)
+        context.total_collection_comics = dashboard_owned_comics.size
+        context.total_unread_comics = dashboard_owned_comics.count do |comic|
+          read_comic_ids.exclude?(comic.id)
+        end
+        context.total_collection_pages = dashboard_owned_comics.sum { |comic| comic.page_count.to_i }
+        context.total_collection_stories = dashboard_owned_comics.sum { |comic| comic.story_count.to_i }
       end
     end
   end

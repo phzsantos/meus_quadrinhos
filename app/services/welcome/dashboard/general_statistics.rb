@@ -4,31 +4,21 @@ module Welcome
   module Dashboard
     class GeneralStatistics
       include Interactor
-      include UserScopedReadings
+      include DashboardData
 
       def call
-        context.total_comics_read = readings_scope.where.not(read_at: nil).count
+        context.total_comics_read = dashboard_readings.size
 
-        context.total_story_count = readings_scope
-          .includes(:comic)
-          .where.not(read_at: nil)
-          .sum { |r| r.comic.story_count.to_i }
+        context.total_story_count = dashboard_readings.sum { |reading| reading.comic.story_count.to_i }
+        context.total_pages_read = dashboard_readings.sum { |reading| reading.comic.page_count.to_i }
 
-        context.total_pages_read = readings_scope
-          .includes(:comic)
-          .where.not(read_at: nil)
-          .sum { |r| r.comic.page_count.to_i }
+        month_start = Time.current.beginning_of_month.to_date
+        month_end = Time.current.end_of_month.to_date
+        context.comics_read_this_month = dashboard_readings.count do |reading|
+          reading.read_at.between?(month_start, month_end)
+        end
 
-        context.comics_read_this_month = readings_scope
-          .where.not(read_at: nil)
-          .where(read_at: Time.current.beginning_of_month..Time.current.end_of_month)
-          .count
-
-        reading_days = readings_scope
-          .where.not(read_at: nil)
-          .pluck(:read_at)
-          .map(&:to_date)
-          .to_set
+        reading_days = dashboard_readings.map(&:read_at).to_set
 
         today = Time.zone.today
         streak_days = 0

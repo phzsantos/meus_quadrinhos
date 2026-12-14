@@ -6,6 +6,7 @@ module Welcome
       include Interactor::Organizer
 
       organize(
+        DataSource,
         ComicsReadByYear,
         PagesReadByYear,
         ComicsReadByPublisher,

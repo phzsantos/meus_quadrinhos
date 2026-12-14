@@ -4,19 +4,16 @@ module Welcome
   module Dashboard
     class ComicsReadByPaperType
       include Interactor
-      include UserScopedReadings
+      include DashboardData
 
       LIMIT = 7
 
       def call
         counts = Hash.new(0)
 
-        readings_scope
-          .includes(comic: :paper_type)
-          .where.not(read_at: nil)
-          .find_each do |reading|
-            counts[reading.comic.paper_type.name] += 1
-          end
+        dashboard_readings.each do |reading|
+          counts[reading.comic.paper_type.name] += 1
+        end
 
         ranked = counts.sort_by { |name, count| [-count, name] }.first(LIMIT)
 

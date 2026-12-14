@@ -4,7 +4,7 @@ module Welcome
   module Dashboard
     class ComicsReadByDayComparison
       include Interactor
-      include UserScopedReadings
+      include DashboardData
 
       def call
         reference_date = context.reference_date || Time.current.to_date
@@ -31,10 +31,9 @@ module Welcome
       private
 
       def readings_by_day(start_date, end_date)
-        readings_scope
-          .where.not(read_at: nil)
-          .where(read_at: start_date..end_date)
-          .group_by { |r| r.read_at.day }
+        dashboard_readings
+          .select { |reading| reading.read_at.between?(start_date, end_date) }
+          .group_by { |reading| reading.read_at.day }
       end
 
       def daily_counts(days, grouped, days_in_month)

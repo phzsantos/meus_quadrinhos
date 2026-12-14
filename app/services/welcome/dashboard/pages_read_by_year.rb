@@ -4,13 +4,10 @@ module Welcome
   module Dashboard
     class PagesReadByYear
       include Interactor
-      include UserScopedReadings
+      include DashboardData
 
       def call
-        grouped = readings_scope
-          .includes(:comic)
-          .where.not(read_at: nil)
-          .group_by { |r| r.read_at.year }
+        grouped = dashboard_readings.group_by { |r| r.read_at.year }
 
         years = grouped.keys.sort
 
