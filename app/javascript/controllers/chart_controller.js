@@ -14,8 +14,6 @@ export default class extends Controller {
   }
 
   connect() {
-    this.renderChart()
-
     this.beforeCacheHandler = () => this.destroyChart()
     this.pageShowHandler = (event) => {
       if (event.persisted) this.renderChart()
@@ -23,6 +21,12 @@ export default class extends Controller {
 
     document.addEventListener("turbo:before-cache", this.beforeCacheHandler)
     window.addEventListener("pageshow", this.pageShowHandler)
+
+    // Turbo paints the cached page before the real response. Drawing here
+    // makes every chart animate again when the fresh page connects.
+    if (document.documentElement.hasAttribute("data-turbo-preview")) return
+
+    this.renderChart()
   }
 
   renderChart() {
