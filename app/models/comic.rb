@@ -3,19 +3,39 @@
 class Comic < ApplicationRecord
   extend FriendlyId
 
-  friendly_id :slug_candidates, use: :slugged
+  belongs_to :publisher
+  belongs_to :publication_type
+  belongs_to :book_binding
+  belongs_to :paper_type
+  belongs_to :collection, optional: true
 
-  def slug_candidates
-    if collection.present?
-      [
-        [:title, :issue_number, :published_year],
-      ]
-    else
-      [
-        [:title, :published_year],
-      ]
-    end
-  end
+  has_many :comic_authors, dependent: :destroy
+  has_many :authors, through: :comic_authors
+
+  has_many :comic_characters, dependent: :destroy
+  has_many :characters, through: :comic_characters
+
+  has_many :readings, dependent: :destroy
+  accepts_nested_attributes_for :readings,
+    allow_destroy: true,
+    reject_if: :reading_blank?
+
+  has_many :user_comics, dependent: :destroy
+  has_many :owners, through: :user_comics, source: :user
+
+  has_one_attached :cover_image
+
+  validates :title, presence: true, uniqueness: { scope: [:issue_number, :published_year], case_sensitive: false }
+  validates :page_count, numericality: { greater_than: 0 }, presence: true
+  validates :published_year, numericality: { only_integer: true }, presence: true
+  validates :story_count, numericality: { only_integer: true, greater_than: 0 }, presence: true
+  validates :authors, presence: true
+  validates :characters, presence: true
+  validates :issue_number, numericality: { only_integer: true }, presence: true
+
+  before_validation :remove_blank_author_ids
+
+  friendly_id :slug_candidates, use: :slugged
 
   scope :matching_query, lambda { |query|
     table = arel_table
@@ -49,36 +69,6 @@ class Comic < ApplicationRecord
       )
   }
 
-  def display_title
-    if collection.present?
-      "#{title} n° #{issue_number}"
-    else
-      title
-    end
-  end
-
-  belongs_to :publisher
-  belongs_to :publication_type
-  belongs_to :book_binding
-  belongs_to :paper_type
-  belongs_to :collection, optional: true
-
-  has_many :comic_authors, dependent: :destroy
-  has_many :authors, through: :comic_authors
-
-  has_many :comic_characters, dependent: :destroy
-  has_many :characters, through: :comic_characters
-
-  has_many :readings, dependent: :destroy
-  accepts_nested_attributes_for :readings,
-    allow_destroy: true,
-    reject_if: :reading_blank?
-
-  has_many :user_comics, dependent: :destroy
-  has_many :owners, through: :user_comics, source: :user
-
-  has_one_attached :cover_image
-
   scope :visible_to, lambda { |user|
     return none if user.blank?
     return all if user.admin?
@@ -89,13 +79,25 @@ class Comic < ApplicationRecord
     where(id: owned_ids).or(where(id: read_ids))
   }
 
-  validates :title, presence: true, uniqueness: { scope: [:issue_number, :published_year], case_sensitive: false }
-  validates :page_count, numericality: { greater_than: 0 }, presence: true
-  validates :published_year, numericality: { only_integer: true }, presence: true
-  validates :story_count, numericality: { only_integer: true, greater_than: 0 }, presence: true
-  validates :authors, presence: true
-  validates :characters, presence: true
-  validates :issue_number, numericality: { only_integer: true }, presence: true
+  def slug_candidates
+    if collection.present?
+      [
+        [:title, :issue_number, :published_year],
+      ]
+    else
+      [
+        [:title, :published_year],
+      ]
+    end
+  end
+
+  def display_title
+    if collection.present?
+      "#{title} n° #{issue_number}"
+    else
+      title
+    end
+  end
 
   def should_generate_new_friendly_id?
     title_changed? || issue_number_changed? || published_year_changed? || collection_id_changed?
@@ -124,8 +126,6 @@ class Comic < ApplicationRecord
   def readings_for(user)
     readings.where(user_id: user.id)
   end
-
-  before_validation :remove_blank_author_ids
 
   private
 

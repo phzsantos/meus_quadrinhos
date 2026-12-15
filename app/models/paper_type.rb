@@ -5,11 +5,11 @@ class PaperType < ApplicationRecord
   include CatalogVisibility
   include NameSearch
 
-  friendly_id :name, use: :slugged
-
   has_many :comics, dependent: :restrict_with_error
 
   validates :name, presence: true, uniqueness: { case_sensitive: false }
+
+  friendly_id :name, use: :slugged
 
   def should_generate_new_friendly_id?
     name_changed?
