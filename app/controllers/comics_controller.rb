@@ -9,20 +9,13 @@ class ComicsController < ApplicationController
 
   # GET /comics
   def index
-    comics = Comic.where(id: Comic.visible_to(current_user).select(:id))
+    @comics = Comic.where(id: Comic.visible_to(current_user).select(:id))
       .matching_query(params[:q])
       .with_attached_cover_image
       .includes(:collection, :readings, :user_comics)
-      .order(created_at: :asc)
-      .sort_by do |comic|
-        comic.readings
-          .select { |r| r.user_id == current_user.id && r.read_at.present? }
-          .map(&:read_at)
-          .max || Date.new(1970, 1, 1)
-      end
-      .reverse
-
-    @comics = Kaminari.paginate_array(comics).page(params[:page]).per(20)
+      .ordered_by_last_reading_for(current_user)
+      .page(params[:page])
+      .per(20)
   end
 
   # GET /comics/browse

@@ -122,6 +122,33 @@ RSpec.describe(Comic, type: :model) do
     end
   end
 
+  describe ".ordered_by_last_reading_for" do
+    let(:user) { create(:user) }
+    let!(:older_read) { create(:comic) }
+    let!(:newer_read) { create(:comic) }
+    let!(:same_day_older) { create(:comic, created_at: Time.zone.local(2020, 1, 1)) }
+    let!(:same_day_newer) { create(:comic, created_at: Time.zone.local(2021, 1, 1)) }
+    let!(:unread) { create(:comic) }
+
+    before do
+      create(:reading, user: user, comic: older_read, read_at: Date.new(2024, 1, 1))
+      create(:reading, user: user, comic: newer_read, read_at: Date.new(2024, 1, 2))
+      create(:reading, user: user, comic: newer_read, read_at: Date.new(2024, 6, 1))
+      create(:reading, comic: older_read, read_at: Date.new(2025, 12, 1))
+      create(:reading, user: user, comic: same_day_older, read_at: Date.new(2024, 3, 1))
+      create(:reading, user: user, comic: same_day_newer, read_at: Date.new(2024, 3, 1))
+      create(:user_comic, user: user, comic: unread)
+    end
+
+    it "orders by the user's latest reading and leaves unread comics last" do
+      ordered = described_class.ordered_by_last_reading_for(user).where(
+        id: [older_read, newer_read, same_day_older, same_day_newer, unread],
+      )
+
+      expect(ordered).to(eq([newer_read, same_day_newer, same_day_older, older_read, unread]))
+    end
+  end
+
   describe "friendly_id" do
     context "when comic has no collection" do
       it "generates slug from title and published_year" do

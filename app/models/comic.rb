@@ -32,6 +32,23 @@ class Comic < ApplicationRecord
     ::CatalogSearch.filter(all, query, expression)
   }
 
+  scope :ordered_by_last_reading_for, lambda { |user|
+    last_reads = Reading
+      .where(user_id: user.id)
+      .where.not(read_at: nil)
+      .group(:comic_id)
+      .select(:comic_id, Reading.arel_table[:read_at].maximum.as("last_read_at"))
+
+    joins(<<~SQL.squish)
+      LEFT OUTER JOIN (#{last_reads.to_sql}) AS last_reads
+        ON last_reads.comic_id = #{table_name}.id
+    SQL
+      .order(
+        Arel::Table.new(:last_reads)[:last_read_at].desc.nulls_last,
+        arel_table[:created_at].desc,
+      )
+  }
+
   def display_title
     if collection.present?
       "#{title} n° #{issue_number}"
