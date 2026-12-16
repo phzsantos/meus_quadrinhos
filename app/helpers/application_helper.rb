@@ -30,6 +30,11 @@ module ApplicationHelper
     end
   end
 
+  def current_record
+    name = controller_name == "comic_memberships" ? "comic" : controller_name.singularize
+    instance_variable_get(:"@#{name}")
+  end
+
   private
 
   def record_page_label
@@ -57,10 +62,5 @@ module ApplicationHelper
     resource.try(:display_title).presence ||
       resource.try(:name).presence ||
       resource.try(:title).presence
-  end
-
-  def current_record
-    name = controller_name == "comic_memberships" ? "comic" : controller_name.singularize
-    instance_variable_get(:"@#{name}")
   end
 end

@@ -1,12 +1,13 @@
+<%# locals: (resource:) %>
 <nav class="flex items-center gap-2 w-full text-black patrick-hand-regular text-xl">
   <% if controller_name == "comic_memberships" %>
     <%= link_to t("controllers.comics"),
       comics_path,
       class: "underline hover:text-blue-700" %>
-    <% if @comic.present? %>
+    <% if resource.present? %>
       <span>/</span>
-      <%= link_to @comic.display_title,
-        comic_path(@comic),
+      <%= link_to resource.display_title,
+        comic_path(resource),
         class: "underline hover:text-blue-700" %>
     <% end %>
     <span>/</span>
@@ -21,7 +22,6 @@
 
   <% case action_name
     when "show" %>
-      <% resource = instance_variable_get("@#{controller_name.singularize}") %>
       <% if resource.present? %>
         <span>/</span>
         <span class="font-bold">
@@ -55,8 +55,6 @@
 
     <% when "edit" %>
       <% if controller_name != "comic_memberships" %>
-        <% resource = instance_variable_get("@#{controller_name.singularize}") %>
-
         <% if resource.present? %>
           <span>/</span>
           <%= link_to resource.try(:display_title) || resource.try(:name) || resource.try(:title) || resource.id,
