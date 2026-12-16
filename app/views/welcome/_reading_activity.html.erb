@@ -1,3 +1,4 @@
+<%# locals: (weeks:, months:, total:) %>
 <div class="bg-bada text-shadow-md p-2 rounded-md shadow-md flex justify-center flex-wrap gap-3 mb-6">
   <h2 class="text-3xl text-black bangers-regular">
     <%= image_tag "icons/fire-solid-full.svg", class: "w-7 h-7 inline-block", alt: "" %>
@@ -10,16 +11,16 @@
   data-controller="contribution-graph"
 >
   <p class="text-xl patrick-hand-regular mb-4">
-    <%= reading_activity_summary(@reading_activity_total) %>
+    <%= reading_activity_summary(total) %>
   </p>
 
   <div class="overflow-x-auto">
     <div
       class="contribution-grid"
-      style="--contribution-weeks: <%= @reading_activity_weeks.size %>"
+      style="--contribution-weeks: <%= weeks.size %>"
     >
       <div></div>
-      <% @reading_activity_months.each do |month| %>
+      <% months.each do |month| %>
         <% name = reading_activity_month_name(month) %>
         <div class="relative min-w-0 overflow-visible">
           <% if name %>
@@ -30,7 +31,7 @@
 
       <% reading_activity_day_labels.each_with_index do |label, row| %>
         <div class="flex items-center text-xs leading-none"><%= label %></div>
-        <% @reading_activity_weeks.each do |week| %>
+        <% weeks.each do |week| %>
           <% day = week[row] %>
           <% if day %>
             <% tooltip = reading_activity_tooltip(day) %>

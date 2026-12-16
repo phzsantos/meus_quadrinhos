@@ -1,3 +1,4 @@
+<%# locals: (readings:) %>
 <div class="bg-bada text-shadow-md p-2 rounded-md shadow-md flex justify-center flex-wrap gap-3 mb-6">
   <h2 class="text-3xl text-black bangers-regular">
     <%= image_tag 'icons/clock-solid-full.svg', class: "w-7 h-7 inline-block", alt: "" %>
@@ -9,7 +10,7 @@
   <div class="bg-bada p-5 text-shadow-md rounded-md shadow-md grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
     <div class="md:col-span-2 space-y-3 text-black">
       <div class="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-        <% @latest_readings.each do |reading| %>
+        <% readings.each do |reading| %>
           <%= link_to reading.comic, class: "group" do %>
               <div class="aspect-[2/3] overflow-hidden rounded shadow-lg bg-slate-900">
               <%= image_tag(

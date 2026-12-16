@@ -1,3 +1,4 @@
+<%# locals: (comparison_days:, comparison_current_counts:, comparison_previous_counts:, comparison_current_label:, comparison_previous_label:, comic_months:, comic_counts:, page_months:, page_counts:, story_months:, story_counts:) %>
 <div class="bg-bada text-shadow-md p-2 rounded-md shadow-md flex justify-center flex-wrap gap-3 mt-6 mb-6">
   <h2 class="text-3xl text-black bangers-regular">
     <%= image_tag 'icons/calendar-days-solid-full.svg', class: "w-7 h-7 inline-block", alt: "" %>
@@ -8,14 +9,19 @@
 <div class="w-full lg:col-span-2 bg-bada rounded-xl p-4 shadow-lg flex flex-col mb-6">
 
   <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-    Leituras dia a dia: <%= @read_comics_comparison_current_label %> × <%= @read_comics_comparison_previous_label %>
+    Leituras dia a dia: <%= comparison_current_label %> × <%= comparison_previous_label %>
   </h2>
 
   <div class="flex-1 relative min-h-[350px]">
     <div class="absolute inset-0"></div>
 
     <div class="absolute inset-0">
-      <%= render "chart_comics_read_by_day_comparison" %>
+      <%= render "chart_comics_read_by_day_comparison",
+            days: comparison_days,
+            current_counts: comparison_current_counts,
+            previous_counts: comparison_previous_counts,
+            current_label: comparison_current_label,
+            previous_label: comparison_previous_label %>
     </div>
   </div>
 
@@ -33,7 +39,7 @@
       <div class="absolute inset-0"></div>
 
       <div class="absolute inset-0">
-        <%= render "chart_comics_read_by_month" %>
+        <%= render "chart_comics_read_by_month", months: comic_months, counts: comic_counts %>
       </div>
     </div>
 
@@ -49,7 +55,7 @@
       <div class="absolute inset-0"></div>
 
       <div class="absolute inset-0">
-        <%= render "chart_pages_read_by_month" %>
+        <%= render "chart_pages_read_by_month", months: page_months, counts: page_counts %>
       </div>
     </div>
 
@@ -65,7 +71,7 @@
       <div class="absolute inset-0"></div>
 
       <div class="absolute inset-0">
-        <%= render "chart_stories_read_by_month" %>
+        <%= render "chart_stories_read_by_month", months: story_months, counts: story_counts %>
       </div>
     </div>
     

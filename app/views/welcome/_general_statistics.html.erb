@@ -1,3 +1,4 @@
+<%# locals: (comics_read:, stories_read:, pages_read:, comics_read_this_month:, current_streak_days:, characters:, character_counts:, authors:, author_counts:, paper_types:, paper_type_counts:, book_bindings:, book_binding_counts:, publishers:, publisher_counts:, publication_types:, publication_type_counts:) %>
 <div class="bg-bada text-shadow-md p-2 rounded-md shadow-md flex justify-center flex-wrap gap-3 mt-6 mb-6">
   <h2 class="text-3xl text-black bangers-regular">
     <%= image_tag 'icons/chart-simple-solid-full.svg', class: "w-7 h-7 inline-block", alt: "" %>
@@ -13,7 +14,7 @@
           <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Quadrinhos lidos:</h3>
           <p
             data-controller="counter"
-            data-counter-value-value="<%= @total_comics_read %>"
+            data-counter-value-value="<%= comics_read %>"
             class="text-5xl bangers-regular"
           >
           0
@@ -24,7 +25,7 @@
           <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Histórias lidas:</h3>
           <p
             data-controller="counter"
-            data-counter-value-value="<%= @total_story_count %>"
+            data-counter-value-value="<%= stories_read %>"
             class="text-5xl bangers-regular"
           >
           0
@@ -35,7 +36,7 @@
           <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Páginas lidas:</h3>
           <p
             data-controller="counter"
-            data-counter-value-value="<%= @total_pages_read %>"
+            data-counter-value-value="<%= pages_read %>"
             class="text-5xl bangers-regular"
           >
           0
@@ -46,7 +47,7 @@
           <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Leituras esse mês:</h3>
           <p
             data-controller="counter"
-            data-counter-value-value="<%= @comics_read_this_month %>"
+            data-counter-value-value="<%= comics_read_this_month %>"
             class="text-5xl bangers-regular"
           >
           0
@@ -57,7 +58,7 @@
           <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Sequência de leitura:</h3>
           <p
             data-controller="counter"
-            data-counter-value-value="<%= @current_reading_streak_days %>"
+            data-counter-value-value="<%= current_streak_days %>"
             class="text-5xl bangers-regular"
           >
           0
@@ -73,11 +74,11 @@
         Personagens mais lidos
       </h2>
 
-      <div class="flex-1 relative" style="min-height: <%= [350, @read_comics_characters.size * 40].max %>px">
+      <div class="flex-1 relative" style="min-height: <%= [350, characters.size * 40].max %>px">
         <div class="absolute inset-0"></div>
 
         <div class="absolute inset-0">
-          <%= render "chart_comics_read_by_character" %>
+          <%= render "chart_comics_read_by_character", labels: characters, counts: character_counts %>
         </div>
       </div>
     </div>
@@ -87,11 +88,11 @@
         Autores mais lidos
       </h2>
 
-      <div class="flex-1 relative" style="min-height: <%= [350, @read_comics_authors.size * 40].max %>px">
+      <div class="flex-1 relative" style="min-height: <%= [350, authors.size * 40].max %>px">
         <div class="absolute inset-0"></div>
 
         <div class="absolute inset-0">
-          <%= render "chart_comics_read_by_author" %>
+          <%= render "chart_comics_read_by_author", labels: authors, counts: author_counts %>
         </div>
       </div>
     </div>
@@ -101,11 +102,11 @@
         Leituras por tipo de papel
       </h2>
 
-      <div class="flex-1 relative" style="min-height: <%= [350, @read_comics_paper_types.size * 40].max %>px">
+      <div class="flex-1 relative" style="min-height: <%= [350, paper_types.size * 40].max %>px">
         <div class="absolute inset-0"></div>
 
         <div class="absolute inset-0">
-          <%= render "chart_comics_read_by_paper_type" %>
+          <%= render "chart_comics_read_by_paper_type", labels: paper_types, counts: paper_type_counts %>
         </div>
       </div>
     </div>
@@ -115,11 +116,11 @@
         Leituras por encadernação
       </h2>
 
-      <div class="flex-1 relative" style="min-height: <%= [350, @read_comics_book_bindings.size * 40].max %>px">
+      <div class="flex-1 relative" style="min-height: <%= [350, book_bindings.size * 40].max %>px">
         <div class="absolute inset-0"></div>
 
         <div class="absolute inset-0">
-          <%= render "chart_comics_read_by_book_binding" %>
+          <%= render "chart_comics_read_by_book_binding", labels: book_bindings, counts: book_binding_counts %>
         </div>
       </div>
     </div>
@@ -129,11 +130,11 @@
         Leituras por editora
       </h2>
   
-      <div class="flex-1 relative" style="min-height: <%= [350, @read_comics_publishers.size * 40].max %>px">
+      <div class="flex-1 relative" style="min-height: <%= [350, publishers.size * 40].max %>px">
         <div class="absolute inset-0"></div>
   
         <div class="absolute inset-0">
-          <%= render "chart_comics_read_by_publisher" %>
+          <%= render "chart_comics_read_by_publisher", labels: publishers, counts: publisher_counts %>
         </div>
       </div>
     </div>
@@ -143,11 +144,11 @@
         Leituras por tipo de publicação
       </h2>
 
-      <div class="flex-1 relative" style="min-height: <%= [350, @read_comics_publication_types.size * 40].max %>px">
+      <div class="flex-1 relative" style="min-height: <%= [350, publication_types.size * 40].max %>px">
         <div class="absolute inset-0"></div>
 
         <div class="absolute inset-0">
-          <%= render "chart_comics_read_by_publication_type" %>
+          <%= render "chart_comics_read_by_publication_type", labels: publication_types, counts: publication_type_counts %>
         </div>
       </div>
     </div>

@@ -1,13 +1,61 @@
-<%= render "latest_reads" %>
+<%= render "latest_reads", readings: @dashboard.latest_readings %>
 
-<%= render "reading_activity" %>
+<%= render "reading_activity",
+      weeks: @dashboard.reading_activity_weeks,
+      months: @dashboard.reading_activity_months,
+      total: @dashboard.reading_activity_total %>
 
-<%= render "monthly_metrics" %>
+<%= render "monthly_metrics",
+      comparison_days: @dashboard.read_comics_comparison_days,
+      comparison_current_counts: @dashboard.read_comics_count_by_day_current,
+      comparison_previous_counts: @dashboard.read_comics_count_by_day_previous,
+      comparison_current_label: @dashboard.read_comics_comparison_current_label,
+      comparison_previous_label: @dashboard.read_comics_comparison_previous_label,
+      comic_months: @dashboard.read_comics_months,
+      comic_counts: @dashboard.read_comics_count_by_month,
+      page_months: @dashboard.pages_read_months,
+      page_counts: @dashboard.pages_read_count_by_month,
+      story_months: @dashboard.read_stories_months,
+      story_counts: @dashboard.read_stories_count_by_month %>
 
-<%= render "annual_metrics" %>
+<%= render "annual_metrics",
+      comic_years: @dashboard.read_comics_years,
+      comic_counts: @dashboard.read_comics_count_by_year,
+      page_years: @dashboard.pages_read_years,
+      page_counts: @dashboard.pages_read_count_by_year %>
 
-<%= render "general_statistics" %>
+<%= render "general_statistics",
+      comics_read: @dashboard.total_comics_read,
+      stories_read: @dashboard.total_story_count,
+      pages_read: @dashboard.total_pages_read,
+      comics_read_this_month: @dashboard.comics_read_this_month,
+      current_streak_days: @dashboard.current_reading_streak_days,
+      characters: @dashboard.read_comics_characters,
+      character_counts: @dashboard.read_comics_count_by_character,
+      authors: @dashboard.read_comics_authors,
+      author_counts: @dashboard.read_comics_count_by_author,
+      paper_types: @dashboard.read_comics_paper_types,
+      paper_type_counts: @dashboard.read_comics_count_by_paper_type,
+      book_bindings: @dashboard.read_comics_book_bindings,
+      book_binding_counts: @dashboard.read_comics_count_by_book_binding,
+      publishers: @dashboard.read_comics_publishers,
+      publisher_counts: @dashboard.read_comics_count_by_publisher,
+      publication_types: @dashboard.read_comics_publication_types,
+      publication_type_counts: @dashboard.read_comics_count_by_publication_type %>
 
-<%= render "collection_statistics" %>
+<%= render "collection_statistics",
+      comics: @dashboard.total_collection_comics,
+      unread_comics: @dashboard.total_unread_comics,
+      pages: @dashboard.total_collection_pages,
+      stories: @dashboard.total_collection_stories %>
 
-<%= render "reading_records" %>
+<%= render "reading_records",
+      best_month: @dashboard.best_month,
+      best_month_comics_count: @dashboard.best_month_comics_count,
+      best_stories_month: @dashboard.best_stories_month,
+      best_month_stories_count: @dashboard.best_month_stories_count,
+      best_pages_month: @dashboard.best_pages_month,
+      best_month_pages_count: @dashboard.best_month_pages_count,
+      longest_streak_days: @dashboard.longest_reading_streak_days,
+      longest_streak_start: @dashboard.longest_reading_streak_start,
+      longest_streak_end: @dashboard.longest_reading_streak_end %>
