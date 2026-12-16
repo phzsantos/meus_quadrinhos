@@ -7,5 +7,5 @@
     edit_label: current_user.admin? ? "Editar" : "Adicionar leitura",
     can_edit: true %>
 
-  <%= render "comic", comic: @comic %>
+  <%= render "comic", comic: @comic, user_readings: @user_readings %>
 </div>

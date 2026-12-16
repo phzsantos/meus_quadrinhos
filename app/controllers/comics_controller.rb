@@ -29,15 +29,18 @@ class ComicsController < ApplicationController
 
   # GET /comics/1
   def show
+    @user_readings = @comic.readings_for(current_user).order(:read_at)
   end
 
   # GET /comics/new
   def new
     @comic = Comic.new
+    load_comic_form
   end
 
   # GET /comics/1/edit
   def edit
+    load_comic_form
   end
 
   def export
@@ -66,14 +69,14 @@ class ComicsController < ApplicationController
     if comic_params[:cover_image].blank?
       @comic.errors.add(:cover_image, :blank)
 
-      return render(:new, status: :unprocessable_content)
+      return render_comic_form(:new)
     end
 
     if @comic.save
       current_user.user_comics.find_or_create_by!(comic: @comic)
       redirect_to(@comic, notice: "Quadrinho criado com sucesso.")
     else
-      render(:new, status: :unprocessable_content)
+      render_comic_form(:new)
     end
   end
 
@@ -82,7 +85,7 @@ class ComicsController < ApplicationController
     if comic_params[:cover_image].blank? && !@comic.cover_image.attached?
       @comic.errors.add(:cover_image, :blank)
 
-      return render(:edit, status: :unprocessable_content)
+      return render_comic_form(:edit)
     end
 
     saved = false
@@ -96,7 +99,7 @@ class ComicsController < ApplicationController
     if saved
       redirect_to(@comic, notice: "Quadrinho atualizado com sucesso.", status: :see_other)
     else
-      render(:edit, status: :unprocessable_content)
+      render_comic_form(:edit)
     end
   end
 
@@ -156,6 +159,27 @@ class ComicsController < ApplicationController
 
   def export_comics_scope
     Comic.visible_to(current_user)
+  end
+
+  def load_comic_form
+    @authors = Author.order(:name)
+    @characters = Character.order(:name)
+    @publishers = Publisher.order(:name)
+    @publication_types = PublicationType.order(:name)
+    @book_bindings = BookBinding.order(:name)
+    @paper_types = PaperType.order(:name)
+    @collections = Collection.order(:name)
+    @user_readings = if @comic.persisted?
+      @comic.readings_for(current_user).order(:read_at)
+    else
+      @comic.readings.select { |reading| reading.user_id.nil? || reading.user_id == current_user.id }
+    end
+    @new_reading = @comic.readings.build(user: current_user)
+  end
+
+  def render_comic_form(template)
+    load_comic_form
+    render(template, status: :unprocessable_content)
   end
 
   # Only allow a list of trusted parameters through.

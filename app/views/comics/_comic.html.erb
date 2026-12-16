@@ -1,4 +1,4 @@
-<%# locals: (comic:) %>
+<%# locals: (comic:, user_readings:) %>
 <div class="bg-bada p-5 text-shadow-md rounded-md shadow-md grid grid-cols-1 md:grid-cols-3 gap-6">
   <div class="md:col-span-2 space-y-3 text-black">
     <h2 class="text-5xl font-bold bangers-regular mb-4">
@@ -61,7 +61,6 @@
       <% else %>
         <p><strong>Tenho:</strong> Não</p>
       <% end %>
-      <% user_readings = comic.readings_for(current_user).order(:read_at) %>
       <% if user_readings.any? %>
         <p>
           <strong>Lido em:</strong>
