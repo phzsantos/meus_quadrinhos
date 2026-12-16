@@ -1,33 +1,34 @@
+<%# locals: (comic:) %>
 <div class="bg-bada p-5 text-shadow-md rounded-md shadow-md grid grid-cols-1 md:grid-cols-3 gap-6">
   <div class="md:col-span-2 space-y-3 text-black">
     <h2 class="text-5xl font-bold bangers-regular mb-4">
-      <%= @comic.display_title %>
+      <%= comic.display_title %>
     </h2>
 
     <hr>
 
     <div class="text-3xl patrick-hand-regular">
-      <% if @comic.issue_title.present? %>
-        <p><strong>Título da edição:</strong> <%= @comic.issue_title %></p>
+      <% if comic.issue_title.present? %>
+        <p><strong>Título da edição:</strong> <%= comic.issue_title %></p>
       <% end %>
-      <p><strong>Volume:</strong> <%= @comic.issue_number %></p>
-      <p><strong>Páginas:</strong> <%= @comic.page_count %></p>
-      <p><strong>Histórias compiladas:</strong> <%= @comic.story_count %></p>
-      <p><strong>Ano:</strong> <%= @comic.published_year %></p>
+      <p><strong>Volume:</strong> <%= comic.issue_number %></p>
+      <p><strong>Páginas:</strong> <%= comic.page_count %></p>
+      <p><strong>Histórias compiladas:</strong> <%= comic.story_count %></p>
+      <p><strong>Ano:</strong> <%= comic.published_year %></p>
       <p>
         <strong>Autores:</strong>
         <%= safe_join(
-          @comic.authors.sort_by(&:name).map do |author|
+          comic.authors.sort_by(&:name).map do |author|
             link_to author.name, author, class: "text-blue-600 underline hover:text-blue-800"
           end,
           ", "
         ) %>
       </p>
-      <% if @comic.characters.any? %>
+      <% if comic.characters.any? %>
         <p>
           <strong>Personagens:</strong>
           <%= safe_join(
-            @comic.characters.sort_by(&:name).map do |character|
+            comic.characters.sort_by(&:name).map do |character|
               link_to character.name, character, class: "text-blue-600 underline hover:text-blue-800"
             end,
             ", "
@@ -36,42 +37,42 @@
       <% end %>
       <p>
         <strong>Editora:</strong>
-        <%= link_to @comic.publisher.name, @comic.publisher, class: "text-blue-600 underline hover:text-blue-800" %></p>
+        <%= link_to comic.publisher.name, comic.publisher, class: "text-blue-600 underline hover:text-blue-800" %></p>
       <p>
         <strong>Tipo:</strong>
-        <%= link_to @comic.publication_type.name, @comic.publication_type, class: "text-blue-600 underline hover:text-blue-800" %></p>
+        <%= link_to comic.publication_type.name, comic.publication_type, class: "text-blue-600 underline hover:text-blue-800" %></p>
       <p>
         <strong>Encadernação:</strong>
-        <%= link_to @comic.book_binding.name, @comic.book_binding, class: "text-blue-600 underline hover:text-blue-800" %></p>
+        <%= link_to comic.book_binding.name, comic.book_binding, class: "text-blue-600 underline hover:text-blue-800" %></p>
       <p>
         <strong>Papel:</strong>
-        <%= link_to @comic.paper_type.name, @comic.paper_type, class: "text-blue-600 underline hover:text-blue-800" %>
+        <%= link_to comic.paper_type.name, comic.paper_type, class: "text-blue-600 underline hover:text-blue-800" %>
       </p>
-      <% if @comic.collection.present? %>
+      <% if comic.collection.present? %>
         <p>
           <strong>Coleção:</strong>
-          <%= link_to @comic.collection, class: "text-blue-600 underline hover:text-blue-800" do %>
-            <%= @comic.collection.name %>
+          <%= link_to comic.collection, class: "text-blue-600 underline hover:text-blue-800" do %>
+            <%= comic.collection.name %>
           <% end %>
         </p>
       <% end %>
-      <% if @comic.owned_by?(current_user) %>
+      <% if comic.owned_by?(current_user) %>
         <p><strong>Tenho:</strong> Sim</p>
       <% else %>
         <p><strong>Tenho:</strong> Não</p>
       <% end %>
-      <% user_readings = @comic.readings_for(current_user).order(:read_at) %>
+      <% user_readings = comic.readings_for(current_user).order(:read_at) %>
       <% if user_readings.any? %>
         <p>
           <strong>Lido em:</strong>
           <%= user_readings.map { |r| l(r.read_at, format: "%d/%m/%Y") }.join(", ") %>
         </p>
       <% end %>
-      <% if @comic.link_guia_dos_quadrinhos.present? %>
+      <% if comic.link_guia_dos_quadrinhos.present? %>
         <p>
           <strong>Guia dos Quadrinhos:</strong>
           <%= link_to "Link",
-            @comic.link_guia_dos_quadrinhos,
+            comic.link_guia_dos_quadrinhos,
             target: "_blank",
             rel: "noopener noreferrer",
             class: "text-blue-600 underline hover:text-blue-800" %>
@@ -83,10 +84,10 @@
   <div class="flex justify-center md:justify-end">
     <div class="bg-black/80 p-3 rounded-md shadow-md">
       <%= image_tag(
-        @comic.cover_image.attached? ?
-          @comic.cover_image : "covers/no-cover.jpg",
+        comic.cover_image.attached? ?
+          comic.cover_image : "covers/no-cover.jpg",
           class: "shadow-lg w-[402px] h-[602px] object-fill rounded-md",
-          alt: @comic.display_title,
+          alt: comic.display_title,
       ) %>
     </div>
   </div>

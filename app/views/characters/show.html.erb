@@ -4,5 +4,5 @@
     resource_name: "Personagens",
     index_path: characters_path,
     edit_path: edit_character_path(@character) %>
-  <%= render "character", character: @character %>
+  <%= render "character", character: @character, comics: @comics %>
 </div>
