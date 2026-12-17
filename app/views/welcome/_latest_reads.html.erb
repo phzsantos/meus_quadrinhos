@@ -16,12 +16,12 @@
               <%= image_tag(
                     reading.comic.cover_image.attached? ? reading.comic.cover_image : "covers/no-cover.jpg",
                     class: "w-full h-full object-fill group-hover:scale-105 transition-transform duration-200",
-                    alt: reading.comic.display_title,
+                    alt: comic_display_title(reading.comic),
                   ) %>
             </div>
 
             <p class="mt-1 patrick-hand-regular text-2xl text-shadow-md text-center truncate">
-              <%= reading.comic.display_title %>
+              <%= comic_display_title(reading.comic) %>
               <br>
               Lido em: <%= reading.read_at.strftime("%d/%m/%Y") %>
             </p>

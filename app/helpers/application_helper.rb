@@ -35,6 +35,13 @@ module ApplicationHelper
     instance_variable_get(:"@#{name}")
   end
 
+  def record_label(resource, fallback: nil)
+    return if resource.blank?
+
+    label = resource.is_a?(Comic) ? comic_display_title(resource) : nil
+    label.presence || resource.try(:name).presence || resource.try(:title).presence || fallback
+  end
+
   private
 
   def record_page_label
@@ -56,11 +63,6 @@ module ApplicationHelper
   end
 
   def current_record_label
-    resource = current_record
-    return if resource.blank?
-
-    resource.try(:display_title).presence ||
-      resource.try(:name).presence ||
-      resource.try(:title).presence
+    record_label(current_record)
   end
 end

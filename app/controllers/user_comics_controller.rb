@@ -9,7 +9,7 @@ class UserComicsController < ApplicationController
 
     redirect_back_or_to(
       comic_path(@comic),
-      notice: "#{@comic.display_title} adicionado à sua coleção.",
+      notice: "#{helpers.comic_display_title(@comic)} adicionado à sua coleção.",
     )
   end
 
@@ -18,7 +18,7 @@ class UserComicsController < ApplicationController
 
     redirect_back_or_to(
       comic_path(@comic),
-      alert: "#{@comic.display_title} removido da sua coleção.",
+      alert: "#{helpers.comic_display_title(@comic)} removido da sua coleção.",
     )
   end
 

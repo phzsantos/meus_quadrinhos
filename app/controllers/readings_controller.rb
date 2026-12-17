@@ -10,7 +10,7 @@ class ReadingsController < ApplicationController
     if reading.save
       redirect_back_or_to(
         comic_path(@comic),
-        notice: "Leitura de #{@comic.display_title} registrada.",
+        notice: "Leitura de #{helpers.comic_display_title(@comic)} registrada.",
       )
     else
       redirect_back_or_to(

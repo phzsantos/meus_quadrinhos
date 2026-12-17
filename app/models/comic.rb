@@ -91,14 +91,6 @@ class Comic < ApplicationRecord
     end
   end
 
-  def display_title
-    if collection.present?
-      "#{title} n° #{issue_number}"
-    else
-      title
-    end
-  end
-
   def should_generate_new_friendly_id?
     title_changed? || issue_number_changed? || published_year_changed? || collection_id_changed?
   end

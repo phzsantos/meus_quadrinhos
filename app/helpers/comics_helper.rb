@@ -1,6 +1,14 @@
 # frozen_string_literal: true
 
 module ComicsHelper
+  def comic_display_title(comic)
+    if comic.collection.present?
+      "#{comic.title} n° #{comic.issue_number}"
+    else
+      comic.title
+    end
+  end
+
   def field_hint(text)
     tag.span(class: "relative ml-1 inline-flex items-center align-middle group/hint") do
       safe_join([

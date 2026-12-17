@@ -106,9 +106,9 @@ RSpec.describe("Characters", type: :request) do
 
       get character_path(character)
 
-      expect(response.body).to(include(owned_comic.display_title))
-      expect(response.body).to(include(read_comic.display_title))
-      expect(response.body).not_to(include(hidden_comic.display_title))
+      expect(response.body).to(include(ApplicationController.helpers.comic_display_title(owned_comic)))
+      expect(response.body).to(include(ApplicationController.helpers.comic_display_title(read_comic)))
+      expect(response.body).not_to(include(ApplicationController.helpers.comic_display_title(hidden_comic)))
     end
   end
 
@@ -123,8 +123,8 @@ RSpec.describe("Characters", type: :request) do
 
       get character_path(character)
 
-      expect(response.body).to(include(owned_comic.display_title))
-      expect(response.body).to(include(hidden_comic.display_title))
+      expect(response.body).to(include(ApplicationController.helpers.comic_display_title(owned_comic)))
+      expect(response.body).to(include(ApplicationController.helpers.comic_display_title(hidden_comic)))
     end
   end
 

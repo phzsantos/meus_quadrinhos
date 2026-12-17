@@ -20,12 +20,12 @@
             <%= image_tag(
                   comic.cover_image.attached? ? comic.cover_image : "covers/no-cover.jpg",
                   class: "w-full h-full object-fill group-hover:scale-105 transition-transform duration-200",
-                  alt: comic.display_title,
+                  alt: comic_display_title(comic),
                 ) %>
           </div>
 
           <p class="mt-1 patrick-hand-regular text-xl text-shadow-md text-center truncate">
-            <%= comic.display_title %>
+            <%= comic_display_title(comic) %>
           </p>
         <% end %>
       <% end %>

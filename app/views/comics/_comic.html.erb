@@ -2,7 +2,7 @@
 <div class="bg-bada p-5 text-shadow-md rounded-md shadow-md grid grid-cols-1 md:grid-cols-3 gap-6">
   <div class="md:col-span-2 space-y-3 text-black">
     <h2 class="text-5xl font-bold bangers-regular mb-4">
-      <%= comic.display_title %>
+      <%= comic_display_title(comic) %>
     </h2>
 
     <hr>
@@ -86,7 +86,7 @@
         comic.cover_image.attached? ?
           comic.cover_image : "covers/no-cover.jpg",
           class: "shadow-lg w-[402px] h-[602px] object-fill rounded-md",
-          alt: comic.display_title,
+          alt: comic_display_title(comic),
       ) %>
     </div>
   </div>

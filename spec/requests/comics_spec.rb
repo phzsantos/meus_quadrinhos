@@ -103,7 +103,7 @@ RSpec.describe("Comics", type: :request) do
 
       get comics_path
 
-      expect(response.body).to(include(%(alt="#{comic.display_title}")))
+      expect(response.body).to(include(%(alt="#{ApplicationController.helpers.comic_display_title(comic)}")))
       expect(response.body).to(include("w-12 h-[4.5rem]"))
       expect(response.body).to(include("rails/active_storage"))
     end
@@ -114,7 +114,7 @@ RSpec.describe("Comics", type: :request) do
 
       get comics_path
 
-      expect(response.body).to(include(%(alt="#{comic.display_title}")))
+      expect(response.body).to(include(%(alt="#{ApplicationController.helpers.comic_display_title(comic)}")))
       expect(response.body).to(include("covers/no-cover"))
     end
 
@@ -232,7 +232,7 @@ RSpec.describe("Comics", type: :request) do
       get browse_comics_path
 
       expect(response.body).to(include('data-controller="comic-filter"'))
-      expect(response.body).to(include("data-comic-filter-title=\"#{comic.display_title}\""))
+      expect(response.body).to(include("data-comic-filter-title=\"#{ApplicationController.helpers.comic_display_title(comic)}\""))
     end
   end
 

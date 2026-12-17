@@ -25,18 +25,18 @@
           <% @comics.each_with_index do |comic, index| %>
             <div
               data-comic-filter-target="item"
-              data-comic-filter-title="<%= comic.display_title %>"
+              data-comic-filter-title="<%= comic_display_title(comic) %>"
               hidden
             >
               <div class="flex flex-wrap items-center gap-3 py-3">
                 <%= image_tag(
                   comic.cover_image.attached? ? comic.cover_image.variant(resize_to_fit: [48, 72]) : "covers/no-cover.jpg",
                   class: "w-12 h-[4.5rem] object-fill rounded shadow shrink-0",
-                  alt: comic.display_title,
+                  alt: comic_display_title(comic),
                 ) %>
 
                 <span class="flex-1 min-w-0 text-2xl">
-                  <%= comic.display_title %>
+                  <%= comic_display_title(comic) %>
                   <span class="text-xl opacity-70">(<%= comic.published_year %>)</span>
                 </span>
 

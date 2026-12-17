@@ -18,7 +18,7 @@
       <%= button_to "Excluir",
         resource,
         method: :delete,
-        data: { turbo_confirm: "Excluir #{resource.try(:display_title) || resource.try(:name)}?" },
+        data: { turbo_confirm: "Excluir #{record_label(resource)}?" },
         class: "px-4 py-2 bg-red-600 rounded-lg hover:bg-red-700 transition cursor-pointer" %>
     </div>
   <% elsif resource.is_a?(Comic) %>
@@ -27,7 +27,7 @@
         <%= button_to "Remover quadrinho da coleção",
           comic_user_comic_path(resource),
           method: :delete,
-          data: { turbo_confirm: "Remover #{resource.display_title} da coleção?" },
+          data: { turbo_confirm: "Remover #{comic_display_title(resource)} da coleção?" },
           class: "px-4 py-2 bg-red-600 rounded-lg hover:bg-red-700 transition cursor-pointer" %>
       <% else %>
         <%= button_to "Adicionar quadrinho à coleção",
