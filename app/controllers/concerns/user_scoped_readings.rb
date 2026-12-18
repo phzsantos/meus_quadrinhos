@@ -16,7 +16,7 @@ module UserScopedReadings
     return if attrs.blank?
 
     allowed_ids = if comic&.persisted?
-      current_user.readings.where(comic_id: comic.id).pluck(:id).map(&:to_s)
+      current_user.readings.where(comic_id: comic.id).ids.map(&:to_s)
     else
       []
     end
