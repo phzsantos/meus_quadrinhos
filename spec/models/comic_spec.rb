@@ -213,6 +213,47 @@ RSpec.describe(Comic, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    let(:user) { create(:user) }
+    let(:comic) do
+      create(
+        :comic,
+        collection: nil,
+        issue_title: "Capa",
+        link_guia_dos_quadrinhos: "http://example.com/edicao",
+      )
+    end
+
+    before do
+      create(:reading, user: user, comic: comic, read_at: Date.new(2025, 10, 8))
+      create(:reading, user: user, comic: comic, read_at: Date.new(2024, 1, 2))
+      create(:reading, comic: comic, read_at: Date.new(2023, 5, 1))
+      create(:user_comic, user: user, comic: comic)
+    end
+
+    it "builds the seed payload from readings loaded in a query" do
+      comic.reload
+      payload = comic.export_attributes(user)
+
+      expect(payload).to(include(
+        collection_name: nil,
+        issue_title: "Capa",
+        link_guia_dos_quadrinhos: "http://example.com/edicao",
+        owned: true,
+        read_dates: ["2024-01-02", "2025-10-08"],
+      ))
+    end
+
+    it "builds read dates from readings already in memory" do
+      loaded = Comic.includes(:readings, :user_comics).find(comic.id)
+
+      expect(loaded.export_attributes(user)).to(include(
+        owned: true,
+        read_dates: ["2024-01-02", "2025-10-08"],
+      ))
+    end
+  end
+
   describe "readings nested attributes" do
     it "ignores blank reading" do
       comic = create(:comic)

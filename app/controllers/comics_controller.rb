@@ -44,7 +44,7 @@ class ComicsController < ApplicationController
   end
 
   def export
-    comics = export_comics_scope
+    comics = Comic.visible_to(current_user)
       .includes(
         :publisher,
         :publication_type,
@@ -58,7 +58,7 @@ class ComicsController < ApplicationController
       )
       .order(:created_at)
 
-    render(json: comics.map { |comic| export_comic(comic) })
+    render(json: comics.map { |comic| comic.export_attributes(current_user) })
   end
 
   # POST /comics
@@ -112,30 +112,6 @@ class ComicsController < ApplicationController
 
   private
 
-  def export_comic(comic)
-    {
-      title: comic.title,
-      page_count: comic.page_count,
-      collection_name: comic.collection&.name,
-      published_year: comic.published_year,
-      author_names: comic.authors.map(&:name),
-      character_names: comic.characters.map(&:name),
-      publisher_name: comic.publisher.name,
-      publication_type_name: comic.publication_type.name,
-      book_binding_name: comic.book_binding.name,
-      paper_type_name: comic.paper_type.name,
-      link_guia_dos_quadrinhos: comic.link_guia_dos_quadrinhos,
-      story_count: comic.story_count,
-      owned: comic.owned_by?(current_user),
-      read_dates: comic.readings
-        .select { |reading| reading.user_id == current_user.id && reading.read_at.present? }
-        .sort_by(&:read_at)
-        .map { |reading| reading.read_at.to_date.iso8601 },
-      issue_number: comic.issue_number,
-      issue_title: comic.issue_title,
-    }
-  end
-
   # Use callbacks to share common setup or constraints between actions.
   def set_comic
     scope = Comic.friendly
@@ -155,10 +131,6 @@ class ComicsController < ApplicationController
     end
 
     @comic = scope.find(params[:id])
-  end
-
-  def export_comics_scope
-    Comic.visible_to(current_user)
   end
 
   def load_comic_form

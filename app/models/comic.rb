@@ -119,6 +119,27 @@ class Comic < ApplicationRecord
     readings.where(user_id: user.id)
   end
 
+  def export_attributes(user)
+    {
+      title:,
+      page_count:,
+      collection_name: collection&.name,
+      published_year:,
+      author_names: authors.map(&:name),
+      character_names: characters.map(&:name),
+      publisher_name: publisher.name,
+      publication_type_name: publication_type.name,
+      book_binding_name: book_binding.name,
+      paper_type_name: paper_type.name,
+      link_guia_dos_quadrinhos:,
+      story_count:,
+      owned: owned_by?(user),
+      read_dates: export_read_dates(user),
+      issue_number:,
+      issue_title:,
+    }
+  end
+
   private
 
   def remove_blank_author_ids
@@ -127,5 +148,15 @@ class Comic < ApplicationRecord
 
   def reading_blank?(attrs)
     attrs["read_at"].blank? && attrs["_destroy"] != "1"
+  end
+
+  def export_read_dates(user)
+    selected = if readings.loaded?
+      readings.select { |reading| reading.user_id == user.id && reading.read_at.present? }
+    else
+      readings.where(user_id: user.id).where.not(read_at: nil)
+    end
+
+    selected.sort_by(&:read_at).map { |reading| reading.read_at.to_date.iso8601 }
   end
 end
