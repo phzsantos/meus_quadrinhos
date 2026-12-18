@@ -9,14 +9,14 @@
 
     <div class="text-3xl patrick-hand-regular">
       <% if comic.issue_title.present? %>
-        <p><strong>Título da edição:</strong> <%= comic.issue_title %></p>
+        <p><strong><%= t(".issue_title") %>:</strong> <%= comic.issue_title %></p>
       <% end %>
-      <p><strong>Volume:</strong> <%= comic.issue_number %></p>
-      <p><strong>Páginas:</strong> <%= comic.page_count %></p>
-      <p><strong>Histórias compiladas:</strong> <%= comic.story_count %></p>
-      <p><strong>Ano:</strong> <%= comic.published_year %></p>
+      <p><strong><%= t(".issue_number") %>:</strong> <%= comic.issue_number %></p>
+      <p><strong><%= t(".page_count") %>:</strong> <%= comic.page_count %></p>
+      <p><strong><%= t(".story_count") %>:</strong> <%= comic.story_count %></p>
+      <p><strong><%= t(".published_year") %>:</strong> <%= comic.published_year %></p>
       <p>
-        <strong>Autores:</strong>
+        <strong><%= t(".authors") %>:</strong>
         <%= safe_join(
           comic.authors.sort_by(&:name).map do |author|
             link_to author.name, author, class: "text-blue-600 underline hover:text-blue-800"
@@ -26,7 +26,7 @@
       </p>
       <% if comic.characters.any? %>
         <p>
-          <strong>Personagens:</strong>
+          <strong><%= t(".characters") %>:</strong>
           <%= safe_join(
             comic.characters.sort_by(&:name).map do |character|
               link_to character.name, character, class: "text-blue-600 underline hover:text-blue-800"
@@ -36,41 +36,41 @@
         </p>
       <% end %>
       <p>
-        <strong>Editora:</strong>
+        <strong><%= t(".publisher") %>:</strong>
         <%= link_to comic.publisher.name, comic.publisher, class: "text-blue-600 underline hover:text-blue-800" %></p>
       <p>
-        <strong>Tipo:</strong>
+        <strong><%= t(".publication_type") %>:</strong>
         <%= link_to comic.publication_type.name, comic.publication_type, class: "text-blue-600 underline hover:text-blue-800" %></p>
       <p>
-        <strong>Encadernação:</strong>
+        <strong><%= t(".book_binding") %>:</strong>
         <%= link_to comic.book_binding.name, comic.book_binding, class: "text-blue-600 underline hover:text-blue-800" %></p>
       <p>
-        <strong>Papel:</strong>
+        <strong><%= t(".paper_type") %>:</strong>
         <%= link_to comic.paper_type.name, comic.paper_type, class: "text-blue-600 underline hover:text-blue-800" %>
       </p>
       <% if comic.collection.present? %>
         <p>
-          <strong>Coleção:</strong>
+          <strong><%= t(".collection") %>:</strong>
           <%= link_to comic.collection, class: "text-blue-600 underline hover:text-blue-800" do %>
             <%= comic.collection.name %>
           <% end %>
         </p>
       <% end %>
       <% if comic.owned_by?(current_user) %>
-        <p><strong>Tenho:</strong> Sim</p>
+        <p><strong><%= t(".owned") %>:</strong> <%= t(".yes") %></p>
       <% else %>
-        <p><strong>Tenho:</strong> Não</p>
+        <p><strong><%= t(".owned") %>:</strong> <%= t(".no") %></p>
       <% end %>
       <% if user_readings.any? %>
         <p>
-          <strong>Lido em:</strong>
-          <%= user_readings.map { |r| l(r.read_at, format: "%d/%m/%Y") }.join(", ") %>
+          <strong><%= t(".read_on") %>:</strong>
+          <%= user_readings.map { |r| l(r.read_at) }.join(", ") %>
         </p>
       <% end %>
       <% if comic.link_guia_dos_quadrinhos.present? %>
         <p>
-          <strong>Guia dos Quadrinhos:</strong>
-          <%= link_to "Link",
+          <strong><%= t(".guide") %>:</strong>
+          <%= link_to t(".link"),
             comic.link_guia_dos_quadrinhos,
             target: "_blank",
             rel: "noopener noreferrer",

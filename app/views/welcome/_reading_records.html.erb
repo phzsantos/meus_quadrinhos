@@ -19,7 +19,7 @@
         0
         </p>
         <% if best_month.present? %>
-          <p class="text-2xl patrick-hand-regular mt-2"><%= best_month.strftime("%m/%Y") %></p>
+          <p class="text-2xl patrick-hand-regular mt-2"><%= l(best_month, format: :month_year) %></p>
         <% end %>
       </div>
       
@@ -33,7 +33,7 @@
         0
         </p>
         <% if best_stories_month.present? %>
-          <p class="text-2xl patrick-hand-regular mt-2"><%= best_stories_month.strftime("%m/%Y") %></p>
+          <p class="text-2xl patrick-hand-regular mt-2"><%= l(best_stories_month, format: :month_year) %></p>
         <% end %>
       </div>
       
@@ -47,7 +47,7 @@
         0
         </p>
         <% if best_pages_month.present? %>
-          <p class="text-2xl patrick-hand-regular mt-2"><%= best_pages_month.strftime("%m/%Y") %></p>
+          <p class="text-2xl patrick-hand-regular mt-2"><%= l(best_pages_month, format: :month_year) %></p>
         <% end %>
       </div>
       
@@ -62,9 +62,9 @@
         </p>
         <% if longest_streak_start.present? && longest_streak_end.present? %>
           <p class="text-2xl patrick-hand-regular mt-2">
-            <%= longest_streak_start.strftime("%d/%m/%Y") %>
+            <%= l(longest_streak_start) %>
             -
-            <%= longest_streak_end.strftime("%d/%m/%Y") %>
+            <%= l(longest_streak_end) %>
           </p>
         <% end %>
       </div>

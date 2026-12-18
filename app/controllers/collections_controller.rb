@@ -45,7 +45,7 @@ class CollectionsController < ApplicationController
     @collection = Collection.new(collection_params)
 
     if @collection.save
-      redirect_to(@collection, notice: "Coleção criada com sucesso.")
+      redirect_to(@collection, notice: t(".notice"))
     else
       render(:new, status: :unprocessable_content)
     end
@@ -54,7 +54,7 @@ class CollectionsController < ApplicationController
   # PATCH/PUT /collections/1
   def update
     if @collection.update(collection_params)
-      redirect_to(@collection, notice: "Coleção atualizada com sucesso.", status: :see_other)
+      redirect_to(@collection, notice: t(".notice"), status: :see_other)
     else
       render(:edit, status: :unprocessable_content)
     end
@@ -64,7 +64,7 @@ class CollectionsController < ApplicationController
   def destroy
     @collection.destroy!
 
-    redirect_to(collections_path, notice: "Coleção foi deletada com sucesso.", status: :see_other)
+    redirect_to(collections_path, notice: t(".notice"), status: :see_other)
   end
 
   private

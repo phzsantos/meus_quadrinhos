@@ -1,0 +1,47 @@
+pt-BR:
+  authors:
+    author:
+      comics_count: "Total de quadrinhos associados ao autor"
+  book_bindings:
+    book_binding:
+      comics_count: "Total de quadrinhos com essa encadernação"
+  characters:
+    character:
+      comics_count: "Total de quadrinhos que esse personagem aparece"
+  collections:
+    collection:
+      comics_count: "Total de volumes da coleção"
+      guide: "Guia dos Quadrinhos"
+      link: "Link"
+  comics:
+    comic:
+      issue_title: "Título da edição"
+      issue_number: "Volume"
+      page_count: "Páginas"
+      story_count: "Histórias compiladas"
+      published_year: "Ano"
+      authors: "Autores"
+      characters: "Personagens"
+      publisher: "Editora"
+      publication_type: "Tipo"
+      book_binding: "Encadernação"
+      paper_type: "Papel"
+      collection: "Coleção"
+      owned: "Tenho"
+      "yes": "Sim"
+      "no": "Não"
+      read_on: "Lido em"
+      guide: "Guia dos Quadrinhos"
+      link: "Link"
+  paper_types:
+    paper_type:
+      comics_count: "Total de quadrinhos com esse tipo de papel"
+  publication_types:
+    publication_type:
+      comics_count: "Total de quadrinhos desse tipo"
+  publishers:
+    publisher:
+      comics_count: "Total de quadrinhos associados à editora"
+  welcome:
+    latest_reads:
+      read_on: "Lido em:"

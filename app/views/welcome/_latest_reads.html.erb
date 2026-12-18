@@ -23,7 +23,7 @@
             <p class="mt-1 patrick-hand-regular text-2xl text-shadow-md text-center truncate">
               <%= comic_display_title(reading.comic) %>
               <br>
-              Lido em: <%= reading.read_at.strftime("%d/%m/%Y") %>
+              <%= t(".read_on") %> <%= l(reading.read_at) %>
             </p>
           <% end %>
         <% end %>

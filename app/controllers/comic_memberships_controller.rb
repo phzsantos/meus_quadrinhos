@@ -21,7 +21,7 @@ class ComicMembershipsController < ApplicationController
     end
 
     if saved
-      redirect_to(@comic, notice: "Leituras atualizadas.", status: :see_other)
+      redirect_to(@comic, notice: t(".notice"), status: :see_other)
     else
       prepare_form
       render(:edit, status: :unprocessable_content)

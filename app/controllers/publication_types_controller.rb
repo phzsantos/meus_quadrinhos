@@ -45,7 +45,7 @@ class PublicationTypesController < ApplicationController
     @publication_type = PublicationType.new(publication_type_params)
 
     if @publication_type.save
-      redirect_to(@publication_type, notice: "Tipo de HQ criado com sucesso.")
+      redirect_to(@publication_type, notice: t(".notice"))
     else
       render(:new, status: :unprocessable_content)
     end
@@ -54,7 +54,7 @@ class PublicationTypesController < ApplicationController
   # PATCH/PUT /publication_types/1
   def update
     if @publication_type.update(publication_type_params)
-      redirect_to(@publication_type, notice: "Tipo de HQ atualizado com sucesso.", status: :see_other)
+      redirect_to(@publication_type, notice: t(".notice"), status: :see_other)
     else
       render(:edit, status: :unprocessable_content)
     end
@@ -65,7 +65,7 @@ class PublicationTypesController < ApplicationController
     if @publication_type.destroy
       redirect_to(
         publication_types_path,
-        notice: "Tipo de HQ foi deletado com sucesso.",
+        notice: t(".notice"),
         status: :see_other,
       )
     else

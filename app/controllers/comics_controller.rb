@@ -74,7 +74,7 @@ class ComicsController < ApplicationController
 
     if @comic.save
       current_user.user_comics.find_or_create_by!(comic: @comic)
-      redirect_to(@comic, notice: "Quadrinho criado com sucesso.")
+      redirect_to(@comic, notice: t(".notice"))
     else
       render_comic_form(:new)
     end
@@ -97,7 +97,7 @@ class ComicsController < ApplicationController
     end
 
     if saved
-      redirect_to(@comic, notice: "Quadrinho atualizado com sucesso.", status: :see_other)
+      redirect_to(@comic, notice: t(".notice"), status: :see_other)
     else
       render_comic_form(:edit)
     end
@@ -107,7 +107,7 @@ class ComicsController < ApplicationController
   def destroy
     @comic.destroy!
 
-    redirect_to(comics_path, notice: "Quadrinho foi deletado com sucesso.", status: :see_other)
+    redirect_to(comics_path, notice: t(".notice"), status: :see_other)
   end
 
   private

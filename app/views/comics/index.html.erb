@@ -41,7 +41,7 @@
                 <span class="w-24 text-center"><%= comic.read_by?(current_user) ? "Sim" : "Não" %></span>
                 <span class="w-24 text-center"><%= comic.owned_by?(current_user) ? "Sim" : "Não" %></span>
                 <span class="w-48 text-right">
-                  <%= user_readings.sort_by(&:read_at).map { |r| l(r.read_at, format: "%d/%m/%Y") }.join(", ") %>
+                  <%= user_readings.sort_by(&:read_at).map { |r| l(r.read_at) }.join(", ") %>
                 </span>
               </div>
             </div>

@@ -10,12 +10,12 @@ class ReadingsController < ApplicationController
     if reading.save
       redirect_back_or_to(
         comic_path(@comic),
-        notice: "Leitura de #{helpers.comic_display_title(@comic)} registrada.",
+        notice: t(".notice", title: helpers.comic_display_title(@comic)),
       )
     else
       redirect_back_or_to(
         comic_path(@comic),
-        alert: reading.errors.full_messages.to_sentence.presence || "Não foi possível registrar a leitura.",
+        alert: reading.errors.full_messages.to_sentence.presence || t(".alert"),
       )
     end
   end

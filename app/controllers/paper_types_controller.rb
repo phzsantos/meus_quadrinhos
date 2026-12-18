@@ -45,7 +45,7 @@ class PaperTypesController < ApplicationController
     @paper_type = PaperType.new(paper_type_params)
 
     if @paper_type.save
-      redirect_to(@paper_type, notice: "Tipo de papel criado com sucesso.")
+      redirect_to(@paper_type, notice: t(".notice"))
     else
       render(:new, status: :unprocessable_content)
     end
@@ -54,7 +54,7 @@ class PaperTypesController < ApplicationController
   # PATCH/PUT /paper_types/1
   def update
     if @paper_type.update(paper_type_params)
-      redirect_to(@paper_type, notice: "Tipo de papel atualizado com sucesso.", status: :see_other)
+      redirect_to(@paper_type, notice: t(".notice"), status: :see_other)
     else
       render(:edit, status: :unprocessable_content)
     end
@@ -65,7 +65,7 @@ class PaperTypesController < ApplicationController
     if @paper_type.destroy
       redirect_to(
         paper_types_path,
-        notice: "Tipo de papel foi deletado com sucesso.",
+        notice: t(".notice"),
         status: :see_other,
       )
     else

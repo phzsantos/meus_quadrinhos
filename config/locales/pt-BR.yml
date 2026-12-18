@@ -1,4 +1,82 @@
 pt-BR:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      month_year: "%m/%Y"
+  time:
+    formats:
+      default: "%d/%m/%Y"
+      month_year: "%m/%Y"
+  flash:
+    unauthorized: "Você não tem permissão."
+  authors:
+    create:
+      notice: "Autor criado com sucesso."
+    update:
+      notice: "Autor atualizado com sucesso."
+    destroy:
+      notice: "Autor foi deletado com sucesso."
+  book_bindings:
+    create:
+      notice: "Encadernação criada com sucesso."
+    update:
+      notice: "Encadernação atualizada com sucesso."
+    destroy:
+      notice: "Encadernação foi deletada com sucesso."
+  characters:
+    create:
+      notice: "Personagem criado com sucesso."
+    update:
+      notice: "Personagem atualizado com sucesso."
+    destroy:
+      notice: "Personagem foi deletado com sucesso."
+  collections:
+    create:
+      notice: "Coleção criada com sucesso."
+    update:
+      notice: "Coleção atualizada com sucesso."
+    destroy:
+      notice: "Coleção foi deletada com sucesso."
+  comic_memberships:
+    update:
+      notice: "Leituras atualizadas."
+  comics:
+    create:
+      notice: "Quadrinho criado com sucesso."
+    update:
+      notice: "Quadrinho atualizado com sucesso."
+    destroy:
+      notice: "Quadrinho foi deletado com sucesso."
+  paper_types:
+    create:
+      notice: "Tipo de papel criado com sucesso."
+    update:
+      notice: "Tipo de papel atualizado com sucesso."
+    destroy:
+      notice: "Tipo de papel foi deletado com sucesso."
+  publication_types:
+    create:
+      notice: "Tipo de HQ criado com sucesso."
+    update:
+      notice: "Tipo de HQ atualizado com sucesso."
+    destroy:
+      notice: "Tipo de HQ foi deletado com sucesso."
+  publishers:
+    create:
+      notice: "Editora criada com sucesso."
+    update:
+      notice: "Editora atualizada com sucesso."
+    destroy:
+      notice: "Editora foi deletada com sucesso."
+  readings:
+    create:
+      notice: "Leitura de %{title} registrada."
+      alert: "Não foi possível registrar a leitura."
+  user_comics:
+    create:
+      notice: "%{title} adicionado à sua coleção."
+    destroy:
+      alert: "%{title} removido da sua coleção."
   controllers:
     welcome: "Dashboard"
     engine_rooms: "Sala de máquinas"

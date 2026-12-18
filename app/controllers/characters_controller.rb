@@ -45,7 +45,7 @@ class CharactersController < ApplicationController
     @character = Character.new(character_params)
 
     if @character.save
-      redirect_to(@character, notice: "Personagem criado com sucesso.")
+      redirect_to(@character, notice: t(".notice"))
     else
       render(:new, status: :unprocessable_content)
     end
@@ -54,7 +54,7 @@ class CharactersController < ApplicationController
   # PATCH/PUT /characters/1
   def update
     if @character.update(character_params)
-      redirect_to(@character, notice: "Personagem atualizado com sucesso.", status: :see_other)
+      redirect_to(@character, notice: t(".notice"), status: :see_other)
     else
       render(:edit, status: :unprocessable_content)
     end
@@ -65,7 +65,7 @@ class CharactersController < ApplicationController
     if @character.destroy
       redirect_to(
         characters_path,
-        notice: "Personagem foi deletado com sucesso.",
+        notice: t(".notice"),
         status: :see_other,
       )
     else

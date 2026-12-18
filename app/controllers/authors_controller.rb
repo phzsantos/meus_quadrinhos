@@ -45,7 +45,7 @@ class AuthorsController < ApplicationController
     @author = Author.new(author_params)
 
     if @author.save
-      redirect_to(@author, notice: "Autor criado com sucesso.")
+      redirect_to(@author, notice: t(".notice"))
     else
       render(:new, status: :unprocessable_content)
     end
@@ -54,7 +54,7 @@ class AuthorsController < ApplicationController
   # PATCH/PUT /authors/1
   def update
     if @author.update(author_params)
-      redirect_to(@author, notice: "Autor atualizado com sucesso.", status: :see_other)
+      redirect_to(@author, notice: t(".notice"), status: :see_other)
     else
       render(:edit, status: :unprocessable_content)
     end
@@ -65,7 +65,7 @@ class AuthorsController < ApplicationController
     if @author.destroy
       redirect_to(
         authors_path,
-        notice: "Autor foi deletado com sucesso.",
+        notice: t(".notice"),
         status: :see_other,
       )
     else

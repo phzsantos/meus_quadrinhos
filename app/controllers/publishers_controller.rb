@@ -45,7 +45,7 @@ class PublishersController < ApplicationController
     @publisher = Publisher.new(publisher_params)
 
     if @publisher.save
-      redirect_to(@publisher, notice: "Editora criada com sucesso.")
+      redirect_to(@publisher, notice: t(".notice"))
     else
       render(:new, status: :unprocessable_content)
     end
@@ -54,7 +54,7 @@ class PublishersController < ApplicationController
   # PATCH/PUT /publishers/1
   def update
     if @publisher.update(publisher_params)
-      redirect_to(@publisher, notice: "Editora atualizada com sucesso.", status: :see_other)
+      redirect_to(@publisher, notice: t(".notice"), status: :see_other)
     else
       render(:edit, status: :unprocessable_content)
     end
@@ -65,7 +65,7 @@ class PublishersController < ApplicationController
     if @publisher.destroy
       redirect_to(
         publishers_path,
-        notice: "Editora foi deletada com sucesso.",
+        notice: t(".notice"),
         status: :see_other,
       )
     else

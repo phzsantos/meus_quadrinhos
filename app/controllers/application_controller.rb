@@ -8,7 +8,7 @@ class ApplicationController < ActionController::Base
   def require_admin!
     return if current_user&.admin?
 
-    redirect_to(root_path, alert: "Você não tem permissão.")
+    redirect_to(root_path, alert: t("flash.unauthorized"))
   end
 
   def configure_permitted_parameters

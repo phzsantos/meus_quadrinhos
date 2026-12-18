@@ -24,8 +24,8 @@ module Welcome
           daily_counts(days, current_grouped, current_month_end.day)
         context.read_comics_count_by_day_previous =
           daily_counts(days, previous_grouped, previous_month_end.day)
-        context.read_comics_comparison_current_label = current_month_start.strftime("%m/%Y")
-        context.read_comics_comparison_previous_label = previous_month_start.strftime("%m/%Y")
+        context.read_comics_comparison_current_label = I18n.l(current_month_start, format: :month_year)
+        context.read_comics_comparison_previous_label = I18n.l(previous_month_start, format: :month_year)
       end
 
       private

@@ -45,7 +45,7 @@ class BookBindingsController < ApplicationController
     @book_binding = BookBinding.new(book_binding_params)
 
     if @book_binding.save
-      redirect_to(@book_binding, notice: "Encadernação criada com sucesso.")
+      redirect_to(@book_binding, notice: t(".notice"))
     else
       render(:new, status: :unprocessable_content)
     end
@@ -54,7 +54,7 @@ class BookBindingsController < ApplicationController
   # PATCH/PUT /book_bindings/1
   def update
     if @book_binding.update(book_binding_params)
-      redirect_to(@book_binding, notice: "Encadernação atualizada com sucesso.", status: :see_other)
+      redirect_to(@book_binding, notice: t(".notice"), status: :see_other)
     else
       render(:edit, status: :unprocessable_content)
     end
@@ -65,7 +65,7 @@ class BookBindingsController < ApplicationController
     if @book_binding.destroy
       redirect_to(
         book_bindings_path,
-        notice: "Encadernação foi deletada com sucesso.",
+        notice: t(".notice"),
         status: :see_other,
       )
     else
