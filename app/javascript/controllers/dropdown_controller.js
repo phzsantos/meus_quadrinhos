@@ -5,16 +5,23 @@ export default class extends Controller {
 
   connect() {
     this.handleClickOutside = this.handleClickOutside.bind(this)
+    this.handleKeydown = this.handleKeydown.bind(this)
 
     this.close()
   }
 
   toggle() {
-    this.menuTarget.classList.toggle("hidden")
-
-    if (!this.menuTarget.classList.contains("hidden")) {
-      document.addEventListener("click", this.handleClickOutside)
+    if (this.menuTarget.classList.contains("hidden")) {
+      this.open()
+    } else {
+      this.close()
     }
+  }
+
+  open() {
+    this.menuTarget.classList.remove("hidden")
+    document.addEventListener("click", this.handleClickOutside)
+    document.addEventListener("keydown", this.handleKeydown)
   }
 
   handleClickOutside(event) {
@@ -23,9 +30,16 @@ export default class extends Controller {
     }
   }
 
+  handleKeydown(event) {
+    if (event.key !== "Escape") return
+
+    this.close()
+  }
+
   close() {
     this.menuTarget.classList.add("hidden")
     document.removeEventListener("click", this.handleClickOutside)
+    document.removeEventListener("keydown", this.handleKeydown)
   }
 
   disconnect() {
