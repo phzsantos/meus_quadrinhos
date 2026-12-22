@@ -2,6 +2,10 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["query", "item", "empty"]
+  static values = {
+    prompt: String,
+    noResults: String,
+  }
 
   connect() {
     this.filter()
@@ -23,10 +27,10 @@ export default class extends Controller {
 
     if (!searching) {
       this.emptyTarget.hidden = false
-      this.emptyTarget.textContent = "Digite um título para buscar."
+      this.emptyTarget.textContent = this.promptValue
     } else if (visibleCount === 0) {
       this.emptyTarget.hidden = false
-      this.emptyTarget.textContent = "Nenhum quadrinho encontrado."
+      this.emptyTarget.textContent = this.noResultsValue
     } else {
       this.emptyTarget.hidden = true
     }

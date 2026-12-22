@@ -2,7 +2,7 @@
 <div class="bg-bada text-shadow-md p-2 rounded-md shadow-md flex justify-center flex-wrap gap-3 mb-6">
   <h2 class="text-3xl text-black bangers-regular">
     <%= image_tag 'icons/calendar-solid-full.svg', class: "w-7 h-7 inline-block", alt: "" %>
-    Métricas anuais
+    <%= t(".title") %>
   </h2>
 </div>
 
@@ -10,7 +10,7 @@
   <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
 
     <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-      Leituras por ano
+      <%= t(".comics_by_year") %>
     </h2>
 
     <div class="flex-1 relative min-h-[350px]">
@@ -26,7 +26,7 @@
   <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
 
     <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-      Páginas lidas por ano
+      <%= t(".pages_by_year") %>
     </h2>
 
     <div class="flex-1 relative min-h-[350px]">

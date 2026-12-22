@@ -4,7 +4,7 @@
     <div class="py-2 text-shadow-md flex flex-wrap items-center bangers-regular text-4xl">
       <span>
         <%= image_tag "icons/user-solid-full.svg", class: "w-8 h-8 inline-block", alt: "" %>
-        Usuários (<%= users.total_count %>)
+        <%= t(".heading") %> (<%= users.total_count %>)
       </span>
     </div>
 
@@ -16,13 +16,13 @@
           <div class="min-w-0">
             <span><%= user.username %></span>
             <% if user == current_user %>
-              <span class="text-xl opacity-70">(você)</span>
+              <span class="text-xl opacity-70"><%= t(".you") %></span>
             <% end %>
             <p class="text-xl opacity-70 truncate"><%= user.email %></p>
           </div>
 
           <% if user.admin? %>
-            <span class="ml-auto text-xl bangers-regular">Admin</span>
+            <span class="ml-auto text-xl bangers-regular"><%= t(".admin") %></span>
           <% end %>
         </div>
 

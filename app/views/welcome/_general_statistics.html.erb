@@ -2,7 +2,7 @@
 <div class="bg-bada text-shadow-md p-2 rounded-md shadow-md flex justify-center flex-wrap gap-3 mt-6 mb-6">
   <h2 class="text-3xl text-black bangers-regular">
     <%= image_tag 'icons/chart-simple-solid-full.svg', class: "w-7 h-7 inline-block", alt: "" %>
-    Estatísticas gerais
+    <%= t(".title") %>
   </h2>
 </div>
 
@@ -11,7 +11,7 @@
     <div class="md:col-span-2 space-y-3 text-black">
       <div class="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         <div class="bg-bada text-center text-shadow-md p-3 rounded-md shadow-md mb-6">
-          <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Quadrinhos lidos:</h3>
+          <h3 class="text-3xl font-bold patrick-hand-regular mb-4"><%= t(".comics_read") %></h3>
           <p
             data-controller="counter"
             data-counter-value-value="<%= comics_read %>"
@@ -22,7 +22,7 @@
         </div>
         
         <div class="bg-bada text-center text-shadow-md p-3 rounded-md shadow-md mb-6">
-          <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Histórias lidas:</h3>
+          <h3 class="text-3xl font-bold patrick-hand-regular mb-4"><%= t(".stories_read") %></h3>
           <p
             data-controller="counter"
             data-counter-value-value="<%= stories_read %>"
@@ -33,7 +33,7 @@
         </div>
         
         <div class="bg-bada text-center text-shadow-md p-3 rounded-md shadow-md mb-6">
-          <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Páginas lidas:</h3>
+          <h3 class="text-3xl font-bold patrick-hand-regular mb-4"><%= t(".pages_read") %></h3>
           <p
             data-controller="counter"
             data-counter-value-value="<%= pages_read %>"
@@ -44,7 +44,7 @@
         </div>
         
         <div class="bg-bada text-center text-shadow-md p-3 rounded-md shadow-md mb-6">
-          <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Leituras esse mês:</h3>
+          <h3 class="text-3xl font-bold patrick-hand-regular mb-4"><%= t(".comics_read_this_month") %></h3>
           <p
             data-controller="counter"
             data-counter-value-value="<%= comics_read_this_month %>"
@@ -55,7 +55,7 @@
         </div>
         
         <div class="bg-bada text-center text-shadow-md p-3 rounded-md shadow-md mb-6">
-          <h3 class="text-3xl font-bold patrick-hand-regular mb-4">Sequência de leitura:</h3>
+          <h3 class="text-3xl font-bold patrick-hand-regular mb-4"><%= t(".current_streak") %></h3>
           <p
             data-controller="counter"
             data-counter-value-value="<%= current_streak_days %>"
@@ -71,7 +71,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
     <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
       <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-        Personagens mais lidos
+        <%= t(".characters") %>
       </h2>
 
       <div class="flex-1 relative" style="min-height: <%= [350, characters.size * 40].max %>px">
@@ -85,7 +85,7 @@
 
     <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
       <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-        Autores mais lidos
+        <%= t(".authors") %>
       </h2>
 
       <div class="flex-1 relative" style="min-height: <%= [350, authors.size * 40].max %>px">
@@ -99,7 +99,7 @@
 
     <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
       <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-        Leituras por tipo de papel
+        <%= t(".paper_types") %>
       </h2>
 
       <div class="flex-1 relative" style="min-height: <%= [350, paper_types.size * 40].max %>px">
@@ -113,7 +113,7 @@
 
     <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
       <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-        Leituras por encadernação
+        <%= t(".book_bindings") %>
       </h2>
 
       <div class="flex-1 relative" style="min-height: <%= [350, book_bindings.size * 40].max %>px">
@@ -127,7 +127,7 @@
 
     <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
       <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-        Leituras por editora
+        <%= t(".publishers") %>
       </h2>
   
       <div class="flex-1 relative" style="min-height: <%= [350, publishers.size * 40].max %>px">
@@ -141,7 +141,7 @@
 
     <div class="w-full bg-bada rounded-xl p-4 shadow-lg flex flex-col">
       <h2 class="text-3xl text-black font-bold patrick-hand-regular mb-4 text-center shrink-0">
-        Leituras por tipo de publicação
+        <%= t(".publication_types") %>
       </h2>
 
       <div class="flex-1 relative" style="min-height: <%= [350, publication_types.size * 40].max %>px">

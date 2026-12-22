@@ -1,7 +1,7 @@
 <div class="rounded-xl shadow-lg">
   <%= render "shared/show_actions",
     resource: @character,
-    resource_name: "Personagens",
+    resource_name: t("controllers.characters"),
     index_path: characters_path,
     edit_path: edit_character_path(@character) %>
   <%= render "character", character: @character, comics: @comics %>

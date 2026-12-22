@@ -13,7 +13,7 @@ module ApplicationHelper
   end
 
   def page_title
-    base = "Meus Quadrinhos"
+    base = t("app_name")
     record = record_page_label
     return "#{record} | #{base}" if record.present?
 
@@ -51,7 +51,7 @@ module ApplicationHelper
   end
 
   def new_page_label
-    "Novo" if ["new", "create"].include?(action_name) && !authentication_page?
+    t("actions.new") if ["new", "create"].include?(action_name) && !authentication_page?
   end
 
   def current_model_label

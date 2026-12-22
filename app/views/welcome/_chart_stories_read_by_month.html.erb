@@ -5,6 +5,6 @@
   data-chart-type-value="bar"
   data-chart-labels-value="<%= months.map { |month| l(month, format: :month_year) }.to_json %>"
   data-chart-data-value="<%= counts.to_json %>"
-  data-chart-x-title-value="Mês / Ano"
-  data-chart-y-title-value="Quantidade de histórias">
+  data-chart-x-title-value="<%= t(".x_title") %>"
+  data-chart-y-title-value="<%= t(".y_title") %>">
 </canvas>

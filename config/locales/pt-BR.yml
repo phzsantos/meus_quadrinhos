@@ -1,8 +1,38 @@
 pt-BR:
+  app_name: "Meus Quadrinhos"
   date:
+    abbr_month_names:
+      -
+      - Jan
+      - Fev
+      - Mar
+      - Abr
+      - Mai
+      - Jun
+      - Jul
+      - Ago
+      - Set
+      - Out
+      - Nov
+      - Dez
+    month_names:
+      -
+      - janeiro
+      - fevereiro
+      - março
+      - abril
+      - maio
+      - junho
+      - julho
+      - agosto
+      - setembro
+      - outubro
+      - novembro
+      - dezembro
     formats:
       default: "%d/%m/%Y"
       month_year: "%m/%Y"
+      long: "%-d de %B de %Y"
   time:
     formats:
       default: "%d/%m/%Y"

@@ -11,7 +11,7 @@
         class: "underline hover:text-blue-700" %>
     <% end %>
     <span>/</span>
-    <span class="font-bold">Adicionar leitura</span>
+    <span class="font-bold"><%= t(".add_reading") %></span>
   <% elsif action_name != "index" %>
     <%= link_to t("controllers.#{controller_name}"),
       url_for(controller: controller_name, action: :index),
@@ -32,18 +32,18 @@
     <% when "index" %>
       <div class="ml-auto">
         <% if controller_name == "comics" || (current_user.admin? && %w[collections authors characters publishers book_bindings paper_types publication_types].include?(controller_name)) %>
-          <%= link_to "Exportar",
+          <%= link_to t("actions.export"),
             url_for(controller: controller_name, action: :export),
             target: "_blank",
             class: "px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700 transition" %>
         <% end %>
 
         <% if controller_name == "comics" %>
-          <%= link_to "Adicionar Quadrinho",
+          <%= link_to t(".add_record", model: Comic.model_name.human),
             current_user.admin? ? new_comic_path : browse_comics_path,
             class: "px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition" %>
         <% elsif current_user.admin? && %w[collections authors characters publishers book_bindings paper_types publication_types].include?(controller_name) %>
-          <%= link_to "Adicionar #{controller_name.classify.constantize.model_name.human}",
+          <%= link_to t(".add_record", model: controller_name.classify.constantize.model_name.human),
             url_for(controller: controller_name, action: :new),
             class: "px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition" %>
         <% end %>
@@ -51,7 +51,7 @@
 
     <% when "browse" %>
       <span>/</span>
-      <span class="font-bold">Adicionar</span>
+      <span class="font-bold"><%= t(".add") %></span>
 
     <% when "edit" %>
       <% if controller_name != "comic_memberships" %>
@@ -63,11 +63,11 @@
         <% end %>
 
         <span>/</span>
-        <span class="font-bold">Editar</span>
+        <span class="font-bold"><%= t(".edit") %></span>
       <% end %>
 
     <% when "new" %>
       <span>/</span>
-      <span class="font-bold">Novo</span>
+      <span class="font-bold"><%= t(".new") %></span>
   <% end %>
 </nav>

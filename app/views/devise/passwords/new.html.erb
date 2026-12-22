@@ -1,6 +1,6 @@
 <div class="max-w-md mx-auto text-black bg-bada text-shadow-md p-2 rounded-md shadow-md flex justify-center flex-wrap gap-3 mb-6">
   <h2 class="text-3xl text-black bangers-regular">
-    Recuperar senha
+    <%= t(".heading") %>
   </h2>
 </div>
 
@@ -17,7 +17,7 @@
     </div>
 
     <div class="pt-2 text-center">
-      <%= f.submit "Enviar instruções",
+      <%= f.submit t(".submit"),
         class: "w-full bg-black bangers-regular text-xl text-white px-6 py-2 rounded-md shadow-md hover:opacity-90 cursor-pointer" %>
     </div>
   <% end %>

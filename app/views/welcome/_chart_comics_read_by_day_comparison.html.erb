@@ -6,8 +6,8 @@
   data-chart-labels-value="<%= days.to_json %>"
   data-chart-data-value="<%= current_counts.to_json %>"
   data-chart-data-secondary-value="<%= previous_counts.to_json %>"
-  data-chart-label-primary-value="Mês atual (<%= current_label %>)"
-  data-chart-label-secondary-value="Mês passado (<%= previous_label %>)"
-  data-chart-x-title-value="Dia do mês"
-  data-chart-y-title-value="Quantidade de leituras">
+  data-chart-label-primary-value="<%= t(".current_month", label: current_label) %>"
+  data-chart-label-secondary-value="<%= t(".previous_month", label: previous_label) %>"
+  data-chart-x-title-value="<%= t(".x_title") %>"
+  data-chart-y-title-value="<%= t(".y_title") %>">
 </canvas>

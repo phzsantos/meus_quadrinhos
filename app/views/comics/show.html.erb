@@ -1,10 +1,10 @@
 <div class="rounded-xl shadow-lg">
   <%= render "shared/show_actions",
     resource: @comic,
-    resource_name: "Quadrinhos",
+    resource_name: t("controllers.comics"),
     index_path: comics_path,
     edit_path: current_user.admin? ? edit_comic_path(@comic) : edit_comic_membership_path(@comic),
-    edit_label: current_user.admin? ? "Editar" : "Adicionar leitura",
+    edit_label: current_user.admin? ? t("actions.edit") : t(".add_reading"),
     can_edit: true %>
 
   <%= render "comic", comic: @comic, user_readings: @user_readings %>

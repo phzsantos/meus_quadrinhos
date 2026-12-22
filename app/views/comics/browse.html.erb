@@ -1,19 +1,24 @@
-<div class="bg-bada p-3 text-shadow-md rounded-md shadow-md" data-controller="comic-filter">
+<div
+  class="bg-bada p-3 text-shadow-md rounded-md shadow-md"
+  data-controller="comic-filter"
+  data-comic-filter-prompt-value="<%= t(".prompt") %>"
+  data-comic-filter-no-results-value="<%= t(".no_results") %>"
+>
   <div class="text-black">
     <div class="text-3xl patrick-hand-regular space-y-4">
       <div class="py-2 text-shadow-md bangers-regular text-4xl">
-        Adicionar à coleção
+        <%= t(".title") %>
       </div>
 
       <div>
-        <label for="comic-filter-query" class="block text-xl mb-1">Buscar por título</label>
+        <label for="comic-filter-query" class="block text-xl mb-1"><%= t(".search_label") %></label>
         <input
           id="comic-filter-query"
           type="search"
           data-comic-filter-target="query"
           data-action="input->comic-filter#filter"
           class="w-full rounded-md border border-black/30 px-3 py-2 text-2xl"
-          placeholder="Ex.: Batman"
+          placeholder="<%= t(".search_placeholder") %>"
           autocomplete="off"
         >
       </div>
@@ -41,7 +46,7 @@
                 </span>
 
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <%= button_to "Tenho",
+                  <%= button_to t(".owned"),
                     comic_user_comic_path(comic),
                     method: :post,
                     class: "px-3 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700 transition cursor-pointer text-xl" %>
@@ -51,7 +56,7 @@
                       value: Time.zone.today,
                       required: true,
                       class: "rounded-md border border-black/30 px-2 py-1.5 text-xl" %>
-                    <%= form.submit "Li em",
+                    <%= form.submit t(".read_on"),
                       class: "px-3 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition cursor-pointer text-xl" %>
                   <% end %>
                 </div>
@@ -65,10 +70,10 @@
         </div>
 
         <p class="py-4 text-2xl" data-comic-filter-target="empty">
-          Digite um título para buscar.
+          <%= t(".prompt") %>
         </p>
       <% else %>
-        <p class="py-4 text-2xl">Nenhum quadrinho disponível para adicionar.</p>
+        <p class="py-4 text-2xl"><%= t(".empty") %></p>
       <% end %>
     </div>
   </div>

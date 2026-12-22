@@ -1,19 +1,82 @@
 pt-BR:
+  actions:
+    save: "Salvar"
+    cancel: "Cancelar"
+    delete: "Excluir"
+    edit: "Editar"
+    export: "Exportar"
+    back: "Voltar"
+    remove: "Remover"
+    sign_out: "Sair"
+    select: "Selecione"
+    new: "Novo"
+    add: "Adicionar"
+    volumes: "Volumes"
+    sign_in: "Fazer login"
+    sign_up: "Criar conta"
+    forgot_password: "Esqueceu sua senha?"
   authors:
     author:
       comics_count: "Total de quadrinhos associados ao autor"
+    form:
+      edit: "Editar Autor"
+      new: "Novo Autor"
+      name: "Nome"
+    index:
+      search_label: "Buscar autor"
+      search_placeholder: "Nome do autor"
+      heading: "Autor"
+      empty: "Nenhum autor encontrado."
   book_bindings:
     book_binding:
       comics_count: "Total de quadrinhos com essa encadernação"
+    form:
+      edit: "Editar Encadernação"
+      new: "Nova Encadernação"
+      name: "Nome"
+    index:
+      search_label: "Buscar encadernação"
+      search_placeholder: "Nome da encadernação"
+      heading: "Encadernação"
+      empty: "Nenhuma encadernação encontrada."
   characters:
     character:
       comics_count: "Total de quadrinhos que esse personagem aparece"
+    form:
+      edit: "Editar Personagem"
+      new: "Novo Personagem"
+      name: "Nome"
+    index:
+      search_label: "Buscar personagem"
+      search_placeholder: "Nome do personagem"
+      heading: "Personagem"
+      empty: "Nenhum personagem encontrado."
   collections:
     collection:
       comics_count: "Total de volumes da coleção"
       guide: "Guia dos Quadrinhos"
       link: "Link"
+    form:
+      edit: "Editar Coleção"
+      new: "Nova Coleção"
+      name: "Nome"
+      guide: "Guia dos Quadrinhos"
+      guide_placeholder: "https://www.guiadosquadrinhos.com/..."
+    index:
+      search_label: "Buscar coleção"
+      search_placeholder: "Nome da coleção"
+      heading: "Coleção"
+      empty: "Nenhuma coleção encontrada."
   comics:
+    browse:
+      title: "Adicionar à coleção"
+      search_label: "Buscar por título"
+      search_placeholder: "Ex.: Batman"
+      empty: "Nenhum quadrinho disponível para adicionar."
+      owned: "Tenho"
+      read_on: "Li em"
+      prompt: "Digite um título para buscar."
+      no_results: "Nenhum quadrinho encontrado."
     comic:
       issue_title: "Título da edição"
       issue_number: "Volume"
@@ -33,15 +96,245 @@ pt-BR:
       read_on: "Lido em"
       guide: "Guia dos Quadrinhos"
       link: "Link"
+    form:
+      edit: "Editar Quadrinho"
+      new: "Novo Quadrinho"
+      title: "Título"
+      issue_number: "Volume"
+      issue_number_hint: "número da lombada/capa"
+      issue_title: "Título da edição"
+      issue_title_hint: "título da capa"
+      page_count: "Páginas"
+      page_count_hint: "quantidade de páginas"
+      story_count: "Histórias"
+      story_count_hint: "quantidade de capítulos compilados"
+      published_year: "Ano"
+      published_year_hint: "ano de publicação"
+      authors: "Autores"
+      characters: "Personagens"
+      publisher: "Editora"
+      publication_type: "Tipo"
+      book_binding: "Encadernação"
+      paper_type: "Papel"
+      readings: "Leituras"
+      guide: "Guia dos Quadrinhos"
+      guide_placeholder: "https://www.guiadosquadrinhos.com/..."
+      collection: "Coleção"
+      no_collection: "Sem coleção"
+      cover: "Capa"
+    index:
+      search_label: "Buscar quadrinho"
+      search_placeholder: "Título, número ou nome da história"
+      heading: "Quadrinho"
+      read: "Lido"
+      owned: "Tenho"
+      read_on: "Lido em:"
+      empty: "Nenhum quadrinho encontrado."
+      "yes": "Sim"
+      "no": "Não"
+    show:
+      add_reading: "Adicionar leitura"
+  comic_memberships:
+    edit:
+      title: "Adicionar leitura"
+      readings: "Leituras"
+      new_reading: "Nova leitura"
+  engine_rooms:
+    show:
+      title: "Sala de máquinas"
+      users_title: "Gerenciamento de usuários"
+      comics: "Quadrinhos"
+      collections: "Coleções"
+      authors: "Autores"
+      characters: "Personagens"
+      publishers: "Editoras"
+      book_bindings: "Encadernações"
+      paper_types: "Tipos de papel"
+      publication_types: "Tipos de HQ"
+    users:
+      heading: "Usuários"
+      you: "(você)"
+      admin: "Admin"
+  layouts:
+    breadcrumb:
+      add_reading: "Adicionar leitura"
+      add_record: "Adicionar %{model}"
+      add: "Adicionar"
+      edit: "Editar"
+      new: "Novo"
+    header:
+      app_name: "Meus Quadrinhos"
+      engine_room: "Sala de máquinas"
+      edit_profile: "Editar perfil"
+      dashboard: "Dashboard"
+      comics: "Quadrinhos"
+      collections: "Coleções"
+      authors: "Autores"
+      characters: "Personagens"
+      publishers: "Editoras"
+      book_bindings: "Encadernações"
+      paper_types: "Papel"
+      publication_types: "Tipo"
   paper_types:
     paper_type:
       comics_count: "Total de quadrinhos com esse tipo de papel"
+    form:
+      edit: "Editar Tipo de Papel"
+      new: "Novo Tipo de Papel"
+      name: "Nome"
+    index:
+      search_label: "Buscar papel"
+      search_placeholder: "Nome do papel"
+      heading: "Papel"
+      empty: "Nenhum papel encontrado."
   publication_types:
     publication_type:
       comics_count: "Total de quadrinhos desse tipo"
+    form:
+      edit: "Editar Tipo de HQ"
+      new: "Novo Tipo de HQ"
+      name: "Nome"
+    index:
+      search_label: "Buscar tipo"
+      search_placeholder: "Nome do tipo"
+      heading: "Tipo de HQ"
+      empty: "Nenhum tipo encontrado."
   publishers:
     publisher:
       comics_count: "Total de quadrinhos associados à editora"
+    form:
+      edit: "Editar Editora"
+      new: "Nova Editora"
+      name: "Nome"
+    index:
+      search_label: "Buscar editora"
+      search_placeholder: "Nome da editora"
+      heading: "Editora"
+      empty: "Nenhuma editora encontrada."
+  devise:
+    sessions:
+      new:
+        heading: "Entrar"
+        submit: "Entrar"
+    passwords:
+      new:
+        heading: "Recuperar senha"
+        submit: "Enviar instruções"
+    registrations:
+      edit:
+        heading: "Editar conta"
+        pending_confirmation: "Aguardando confirmação para: %{email}"
+        password_blank: "(deixe em branco se não quiser alterar)"
+        password_minimum: "(%{count} caracteres mínimo)"
+        current_password_hint: "(necessário para confirmar alterações)"
+        submit: "Atualizar conta"
+        cancel_heading: "Cancelar conta"
+        delete_account: "Excluir minha conta"
+        delete_confirm: "Tem certeza que deseja excluir sua conta?"
+      new:
+        heading: "Criar conta"
+        submit: "Criar conta"
+        password_minimum: "(%{count} caracteres mínimo)"
+  shared:
+    show_actions:
+      delete_confirm: "Excluir %{name}?"
+      add_to_collection: "Adicionar quadrinho à coleção"
+      remove_from_collection: "Remover quadrinho da coleção"
+      remove_confirm: "Remover %{name} da coleção?"
   welcome:
+    annual_metrics:
+      title: "Métricas anuais"
+      comics_by_year: "Leituras por ano"
+      pages_by_year: "Páginas lidas por ano"
+    chart_comics_read_by_author:
+      x_title: "Quantidade de leituras"
+      y_title: "Autor"
+    chart_comics_read_by_book_binding:
+      x_title: "Quantidade de leituras"
+      y_title: "Encadernação"
+    chart_comics_read_by_character:
+      x_title: "Quantidade de leituras"
+      y_title: "Personagem"
+    chart_comics_read_by_day_comparison:
+      current_month: "Mês atual (%{label})"
+      previous_month: "Mês passado (%{label})"
+      x_title: "Dia do mês"
+      y_title: "Quantidade de leituras"
+    chart_comics_read_by_month:
+      x_title: "Mês / Ano"
+      y_title: "Quantidade de leituras"
+    chart_comics_read_by_paper_type:
+      x_title: "Quantidade de leituras"
+      y_title: "Tipo de papel"
+    chart_comics_read_by_publication_type:
+      x_title: "Quantidade de leituras"
+      y_title: "Tipo de publicação"
+    chart_comics_read_by_publisher:
+      x_title: "Quantidade de leituras"
+      y_title: "Editora"
+    chart_comics_read_by_year:
+      x_title: "Ano"
+      y_title: "Quantidade de leituras"
+    chart_pages_read_by_month:
+      x_title: "Mês / Ano"
+      y_title: "Quantidade de páginas"
+    chart_pages_read_by_year:
+      x_title: "Ano"
+      y_title: "Quantidade de páginas"
+    chart_stories_read_by_month:
+      x_title: "Mês / Ano"
+      y_title: "Quantidade de histórias"
+    collection_statistics:
+      title: "Estatísticas de coleção"
+      comics: "Total de quadrinhos:"
+      unread_comics: "Total de quadrinhos não lidos:"
+      pages: "Total de páginas:"
+      stories: "Total de histórias:"
+    general_statistics:
+      title: "Estatísticas gerais"
+      comics_read: "Quadrinhos lidos:"
+      stories_read: "Histórias lidas:"
+      pages_read: "Páginas lidas:"
+      comics_read_this_month: "Leituras esse mês:"
+      current_streak: "Sequência de leitura:"
+      characters: "Personagens mais lidos"
+      authors: "Autores mais lidos"
+      paper_types: "Leituras por tipo de papel"
+      book_bindings: "Leituras por encadernação"
+      publishers: "Leituras por editora"
+      publication_types: "Leituras por tipo de publicação"
     latest_reads:
+      title: "Últimas leituras"
       read_on: "Lido em:"
+    monthly_metrics:
+      title: "Métricas mensais"
+      daily: "Leituras dia a dia: %{current} × %{previous}"
+      comics_by_month: "Leituras por mês"
+      pages_by_month: "Páginas lidas por mês"
+      stories_by_month: "Histórias lidas por mês"
+    reading_activity:
+      title: "Atividade de leitura"
+      unread: "Não leu"
+      read: "Leu"
+      day_labels:
+        - ""
+        - "Seg"
+        - ""
+        - "Qua"
+        - ""
+        - "Sex"
+        - ""
+      summary:
+        none_html: "<strong>Nenhuma</strong> leitura no último ano"
+        one_html: "<strong>%{count}</strong> leitura no último ano"
+        other_html: "<strong>%{count}</strong> leituras no último ano"
+      tooltip:
+        none_html: "<strong>Nenhuma</strong> leitura em %{date}"
+        one_html: "<strong>%{count}</strong> leitura em %{date}"
+        other_html: "<strong>%{count}</strong> leituras em %{date}"
+    reading_records:
+      title: "Recordes"
+      best_comics_month: "Mês com mais leituras:"
+      best_stories_month: "Mês com mais histórias lidas:"
+      best_pages_month: "Mês com mais páginas lidas:"
+      longest_streak: "Maior sequência de leitura:"

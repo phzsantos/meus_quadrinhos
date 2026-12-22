@@ -6,18 +6,18 @@
         url: book_bindings_path,
         frame: "book_bindings",
         input_id: "book-binding-search",
-        label: "Buscar encadernação",
-        placeholder: "Nome da encadernação" %>
+        label: t(".search_label"),
+        placeholder: t(".search_placeholder") %>
 
       <div class="py-2 text-shadow-md flex flex-wrap bangers-regular text-4xl">
-        <span>Encadernação (<%= @book_bindings.total_count %>)</span>
-        <span class="ml-auto">Volumes</span>
+        <span><%= t(".heading") %> (<%= @book_bindings.total_count %>)</span>
+        <span class="ml-auto"><%= t("actions.volumes") %></span>
       </div>
 
       <hr>
 
       <% if @book_bindings.empty? && params[:q].to_s.strip.present? %>
-        <p class="py-4 text-2xl">Nenhuma encadernação encontrada.</p>
+        <p class="py-4 text-2xl"><%= t(".empty") %></p>
       <% end %>
 
       <div class="text-3xl patrick-hand-regular">

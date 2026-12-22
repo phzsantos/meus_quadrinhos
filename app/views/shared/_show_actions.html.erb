@@ -1,5 +1,5 @@
 <div class="bg-bada patrick-hand-regular text-xl text-shadow-md p-3 rounded-md shadow-md flex flex-wrap gap-3 mb-6">
-  <%= link_to "Voltar",
+  <%= link_to t("actions.back"),
     request.referer || index_path,
     class: "px-4 py-2 bg-black/20 rounded-lg hover:bg-black/30 transition" %>
 
@@ -8,29 +8,29 @@
     class: "px-4 py-2 bg-black rounded-lg hover:bg-black/80 transition" %>
 
   <% if local_assigns.fetch(:can_edit, current_user.admin?) %>
-    <%= link_to local_assigns.fetch(:edit_label, "Editar"),
+    <%= link_to local_assigns.fetch(:edit_label, t("actions.edit")),
       edit_path,
       class: "px-4 py-2 bg-blue-600 rounded-lg hover:bg-blue-700 transition" %>
   <% end %>
 
   <% if current_user.admin? %>
     <div class="ml-auto">
-      <%= button_to "Excluir",
+      <%= button_to t("actions.delete"),
         resource,
         method: :delete,
-        data: { turbo_confirm: "Excluir #{record_label(resource)}?" },
+        data: { turbo_confirm: t(".delete_confirm", name: record_label(resource)) },
         class: "px-4 py-2 bg-red-600 rounded-lg hover:bg-red-700 transition cursor-pointer" %>
     </div>
   <% elsif resource.is_a?(Comic) %>
     <div class="ml-auto">
       <% if resource.owned_by?(current_user) %>
-        <%= button_to "Remover quadrinho da coleção",
+        <%= button_to t(".remove_from_collection"),
           comic_user_comic_path(resource),
           method: :delete,
-          data: { turbo_confirm: "Remover #{comic_display_title(resource)} da coleção?" },
+          data: { turbo_confirm: t(".remove_confirm", name: comic_display_title(resource)) },
           class: "px-4 py-2 bg-red-600 rounded-lg hover:bg-red-700 transition cursor-pointer" %>
       <% else %>
-        <%= button_to "Adicionar quadrinho à coleção",
+        <%= button_to t(".add_to_collection"),
           comic_user_comic_path(resource),
           method: :post,
           class: "px-4 py-2 bg-green-600 rounded-lg hover:bg-green-700 transition cursor-pointer" %>
