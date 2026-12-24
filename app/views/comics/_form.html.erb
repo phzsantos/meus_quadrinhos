@@ -202,7 +202,7 @@
           comic.cover_image.attached? && comic.persisted? ?
             comic.cover_image.variant(resize_to_fill: [402, 602]) :
             "covers/no-cover.jpg",
-          class: "shadow-lg w-[402px] h-[602px] object-fill"
+          class: "shadow-lg w-full max-w-[402px] h-auto aspect-[2/3] object-fill"
         ) %>
       </div>
     </div>
