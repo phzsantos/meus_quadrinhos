@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 module ComicsHelper
+  def comic_read_dates(comic, user)
+    comic.dated_readings_for(user).map { |reading| l(reading.read_at) }.join(", ")
+  end
+
   def comic_display_title(comic)
     if comic.collection.present?
       "#{comic.title} n° #{comic.issue_number}"

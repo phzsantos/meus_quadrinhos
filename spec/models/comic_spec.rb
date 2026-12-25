@@ -213,6 +213,33 @@ RSpec.describe(Comic, type: :model) do
     end
   end
 
+  describe "#dated_readings_for" do
+    let(:user) { create(:user) }
+    let(:comic) { create(:comic) }
+
+    before do
+      create(:reading, user: user, comic: comic, read_at: Date.new(2025, 10, 8))
+      create(:reading, user: user, comic: comic, read_at: Date.new(2024, 1, 2))
+      create(:reading, comic: comic, read_at: Date.new(2023, 5, 1))
+    end
+
+    it "returns the user's readings ordered by date" do
+      comic.reload
+
+      expect(comic.dated_readings_for(user).map(&:read_at)).to(eq([Date.new(2024, 1, 2), Date.new(2025, 10, 8)]))
+    end
+
+    it "returns the same readings when they are already loaded" do
+      loaded = Comic.includes(:readings).find(comic.id)
+
+      expect(loaded.dated_readings_for(user).map(&:read_at)).to(eq([Date.new(2024, 1, 2), Date.new(2025, 10, 8)]))
+    end
+
+    it "returns no readings when the user is blank" do
+      expect(comic.dated_readings_for(nil)).to(eq([]))
+    end
+  end
+
   describe "#export_attributes" do
     let(:user) { create(:user) }
     let(:comic) do

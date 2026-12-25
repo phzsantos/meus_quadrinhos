@@ -92,6 +92,18 @@ RSpec.describe("Comics", type: :request) do
       expect(response.body).to(include("01/02/2026"))
     end
 
+    it "shows the user's reading dates in chronological order" do
+      comic = create(:comic, title: "Dated Comic")
+      create(:reading, user: user, comic: comic, read_at: Date.new(2025, 10, 8))
+      create(:reading, user: user, comic: comic, read_at: Date.new(2024, 1, 2))
+      create(:reading, comic: comic, read_at: Date.new(2023, 5, 1))
+
+      get comics_path
+
+      expect(response.body).to(include("02/01/2024, 08/10/2025"))
+      expect(response.body).not_to(include("01/05/2023"))
+    end
+
     it "shows cover thumbnails for comics in the list" do
       comic = create(:comic, title: "Covered Comic")
       comic.cover_image.attach(

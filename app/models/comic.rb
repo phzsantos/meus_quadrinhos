@@ -119,6 +119,18 @@ class Comic < ApplicationRecord
     readings.where(user_id: user.id)
   end
 
+  def dated_readings_for(user)
+    return [] if user.blank?
+
+    selected = if readings.loaded?
+      readings.select { |reading| reading.user_id == user.id && reading.read_at.present? }
+    else
+      readings.where(user_id: user.id).where.not(read_at: nil)
+    end
+
+    selected.sort_by(&:read_at)
+  end
+
   def export_attributes(user)
     {
       title:,
@@ -151,12 +163,6 @@ class Comic < ApplicationRecord
   end
 
   def export_read_dates(user)
-    selected = if readings.loaded?
-      readings.select { |reading| reading.user_id == user.id && reading.read_at.present? }
-    else
-      readings.where(user_id: user.id).where.not(read_at: nil)
-    end
-
-    selected.sort_by(&:read_at).map { |reading| reading.read_at.to_date.iso8601 }
+    dated_readings_for(user).map { |reading| reading.read_at.to_date.iso8601 }
   end
 end
