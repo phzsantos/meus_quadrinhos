@@ -18,7 +18,7 @@
       <p>
         <strong><%= t(".authors") %>:</strong>
         <%= safe_join(
-          comic.authors.sort_by(&:name).map do |author|
+          comic.authors.map do |author|
             link_to author.name, author, class: "text-blue-600 underline hover:text-blue-800"
           end,
           ", "
@@ -28,7 +28,7 @@
         <p>
           <strong><%= t(".characters") %>:</strong>
           <%= safe_join(
-            comic.characters.sort_by(&:name).map do |character|
+            comic.characters.map do |character|
               link_to character.name, character, class: "text-blue-600 underline hover:text-blue-800"
             end,
             ", "

@@ -10,10 +10,10 @@ class Comic < ApplicationRecord
   belongs_to :collection, optional: true
 
   has_many :comic_authors, dependent: :destroy
-  has_many :authors, through: :comic_authors
+  has_many :authors, -> { order(:name) }, through: :comic_authors
 
   has_many :comic_characters, dependent: :destroy
-  has_many :characters, through: :comic_characters
+  has_many :characters, -> { order(:name) }, through: :comic_characters
 
   has_many :readings, dependent: :destroy
   accepts_nested_attributes_for :readings,

@@ -58,6 +58,20 @@ RSpec.describe(Comic, type: :model) do
     it { is_expected.to(have_many(:readings).dependent(:destroy)) }
     it { is_expected.to(have_many(:user_comics).dependent(:destroy)) }
     it { is_expected.to(have_many(:owners).through(:user_comics).source(:user)) }
+
+    it "orders authors and characters by name" do
+      comic = create(
+        :comic,
+        authors: [create(:author, name: "Grant Morrison"), create(:author, name: "Alan Moore")],
+        characters: [create(:character, name: "Batman"), create(:character, name: "Alfred")],
+      )
+      loaded = Comic.includes(:authors, :characters).find(comic.id)
+
+      expect(comic.reload.authors.map(&:name)).to(eq(["Alan Moore", "Grant Morrison"]))
+      expect(comic.characters.map(&:name)).to(eq(["Alfred", "Batman"]))
+      expect(loaded.authors.map(&:name)).to(eq(["Alan Moore", "Grant Morrison"]))
+      expect(loaded.characters.map(&:name)).to(eq(["Alfred", "Batman"]))
+    end
   end
 
   describe "#owned_by? and #read_by?" do

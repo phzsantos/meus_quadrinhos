@@ -217,6 +217,19 @@ RSpec.describe("Comics", type: :request) do
 
       expect(response.body).to(include("Adicionar quadrinho à coleção"))
     end
+
+    it "lists authors and characters in name order" do
+      comic = create(
+        :comic,
+        authors: [create(:author, name: "Grant Morrison"), create(:author, name: "Alan Moore")],
+        characters: [create(:character, name: "Batman"), create(:character, name: "Alfred")],
+      )
+
+      get comic_path(comic)
+
+      expect(response.body.index("Alan Moore")).to(be < response.body.index("Grant Morrison"))
+      expect(response.body.index("Alfred")).to(be < response.body.index("Batman"))
+    end
   end
 
   describe "GET /comics/browse" do
