@@ -71,6 +71,12 @@ RSpec.describe("BookBindings", type: :request) do
   describe "GET /book_bindings as admin" do
     before { sign_in admin }
 
+    it "shows the add book binding link with the model name" do
+      get book_bindings_path
+
+      expect(response.body).to(include("Adicionar Encadernação"))
+    end
+
     it "lists every book binding" do
       owned_binding = create(:book_binding, name: "Owned Binding")
       create(:book_binding, name: "Catalog Binding")

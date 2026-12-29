@@ -71,6 +71,12 @@ RSpec.describe("Characters", type: :request) do
   describe "GET /characters as admin" do
     before { sign_in admin }
 
+    it "shows the add character link with the model name" do
+      get characters_path
+
+      expect(response.body).to(include("Adicionar Personagem"))
+    end
+
     it "lists every character" do
       owned_character = create(:character, name: "Owned Character")
       create(:character, name: "Catalog Character")

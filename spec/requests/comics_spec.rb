@@ -60,6 +60,12 @@ RSpec.describe("Comics", type: :request) do
       expect(response).to(have_http_status(:ok))
     end
 
+    it "shows the add comic link with the model name" do
+      get comics_path
+
+      expect(response.body).to(include("Adicionar Quadrinho"))
+    end
+
     it "shows an empty list when the user has no owned or read comics" do
       create(:comic)
 

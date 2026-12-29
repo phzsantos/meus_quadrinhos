@@ -71,6 +71,12 @@ RSpec.describe("Authors", type: :request) do
   describe "GET /authors as admin" do
     before { sign_in admin }
 
+    it "shows the add author link with the model name" do
+      get authors_path
+
+      expect(response.body).to(include("Adicionar Autor"))
+    end
+
     it "lists every author" do
       owned_author = create(:author, name: "Owned Author")
       create(:author, name: "Catalog Author")

@@ -71,6 +71,12 @@ RSpec.describe("PaperTypes", type: :request) do
   describe "GET /paper_types as admin" do
     before { sign_in admin }
 
+    it "shows the add paper type link with the model name" do
+      get paper_types_path
+
+      expect(response.body).to(include("Adicionar Papel"))
+    end
+
     it "lists every paper type" do
       owned_paper = create(:paper_type, name: "Owned Paper")
       create(:paper_type, name: "Catalog Paper")

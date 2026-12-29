@@ -39,11 +39,11 @@
         <% end %>
 
         <% if controller_name == "comics" %>
-          <%= link_to t(".add_record", model: Comic.model_name.human),
+          <%= link_to t(".add_record", model: t("activerecord.models.comic")),
             current_user.admin? ? new_comic_path : browse_comics_path,
             class: "px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition" %>
         <% elsif current_user.admin? && %w[collections authors characters publishers book_bindings paper_types publication_types].include?(controller_name) %>
-          <%= link_to t(".add_record", model: controller_name.classify.constantize.model_name.human),
+          <%= link_to t(".add_record", model: t("activerecord.models.#{controller_name.singularize}")),
             url_for(controller: controller_name, action: :new),
             class: "px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition" %>
         <% end %>

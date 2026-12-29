@@ -71,6 +71,12 @@ RSpec.describe("PublicationTypes", type: :request) do
   describe "GET /publication_types as admin" do
     before { sign_in admin }
 
+    it "shows the add publication type link with the model name" do
+      get publication_types_path
+
+      expect(response.body).to(include("Adicionar Tipo de HQ"))
+    end
+
     it "lists every publication type" do
       owned_type = create(:publication_type, name: "Owned Type")
       create(:publication_type, name: "Catalog Type")

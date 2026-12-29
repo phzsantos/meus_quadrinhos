@@ -71,6 +71,12 @@ RSpec.describe("Publishers", type: :request) do
   describe "GET /publishers as admin" do
     before { sign_in admin }
 
+    it "shows the add publisher link with the model name" do
+      get publishers_path
+
+      expect(response.body).to(include("Adicionar Editora"))
+    end
+
     it "lists every publisher" do
       owned_publisher = create(:publisher, name: "Owned Publisher")
       create(:publisher, name: "Catalog Publisher")

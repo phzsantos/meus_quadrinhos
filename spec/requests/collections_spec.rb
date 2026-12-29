@@ -71,6 +71,12 @@ RSpec.describe("Collections", type: :request) do
   describe "GET /collections as admin" do
     before { sign_in admin }
 
+    it "shows the add collection link with the model name" do
+      get collections_path
+
+      expect(response.body).to(include("Adicionar Coleção"))
+    end
+
     it "lists every collection" do
       owned_collection = create(:collection, name: "Owned Collection")
       create(:collection, name: "Catalog Collection")
