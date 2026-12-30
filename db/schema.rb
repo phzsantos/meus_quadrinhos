@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_12_004800) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_29_204600) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -198,19 +198,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_12_004800) do
     t.index ["username"], name: "index_users_on_username"
   end
 
-  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "comic_authors", "authors"
-  add_foreign_key "comic_authors", "comics"
-  add_foreign_key "comic_characters", "characters"
-  add_foreign_key "comic_characters", "comics"
-  add_foreign_key "comics", "book_bindings"
-  add_foreign_key "comics", "collections"
-  add_foreign_key "comics", "paper_types"
-  add_foreign_key "comics", "publication_types"
-  add_foreign_key "comics", "publishers"
-  add_foreign_key "readings", "comics"
-  add_foreign_key "readings", "users"
-  add_foreign_key "user_comics", "comics"
-  add_foreign_key "user_comics", "users"
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id", name: "active_storage_attachments_blob_id_fk"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id", name: "active_storage_variant_records_blob_id_fk"
+  add_foreign_key "comic_authors", "authors", name: "comic_authors_author_id_fk"
+  add_foreign_key "comic_authors", "comics", name: "comic_authors_comic_id_fk"
+  add_foreign_key "comic_characters", "characters", name: "comic_characters_character_id_fk"
+  add_foreign_key "comic_characters", "comics", name: "comic_characters_comic_id_fk"
+  add_foreign_key "comics", "book_bindings", name: "comics_book_binding_id_fk"
+  add_foreign_key "comics", "collections", name: "comics_collection_id_fk"
+  add_foreign_key "comics", "paper_types", name: "comics_paper_type_id_fk"
+  add_foreign_key "comics", "publication_types", name: "comics_publication_type_id_fk"
+  add_foreign_key "comics", "publishers", name: "comics_publisher_id_fk"
+  add_foreign_key "readings", "comics", name: "readings_comic_id_fk"
+  add_foreign_key "readings", "users", name: "readings_user_id_fk"
+  add_foreign_key "user_comics", "comics", name: "user_comics_comic_id_fk"
+  add_foreign_key "user_comics", "users", name: "user_comics_user_id_fk"
 end
