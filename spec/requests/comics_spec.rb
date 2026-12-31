@@ -165,16 +165,20 @@ RSpec.describe("Comics", type: :request) do
     end
 
     it "keeps the search query in pagination links" do
-      21.times do |index|
+      41.times do |index|
         comic = create(:comic, title: "Batman #{index}")
         create(:user_comic, user: user, comic: comic)
       end
       create(:comic, title: "Sandman")
 
-      get comics_path, params: { q: "batman" }
+      get comics_path, params: { q: "batman", page: 2 }
 
-      expect(response.body).to(include("page=2"))
-      expect(response.body).to(match(/q=batman[^"]*page=2|page=2[^"]*q=batman/))
+      expect(response.body).to(include("page=3"))
+      expect(response.body).to(match(/q=batman[^"]*page=3|page=3[^"]*q=batman/))
+      expect(response.body).to(include("Início"))
+      expect(response.body).to(include("&lt;-"))
+      expect(response.body).to(include("-&gt;"))
+      expect(response.body).to(include("Fim"))
     end
   end
 
