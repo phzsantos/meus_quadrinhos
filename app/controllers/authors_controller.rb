@@ -37,7 +37,7 @@ class AuthorsController < ApplicationController
   def export
     authors = Author.order(:created_at)
 
-    render(json: authors.map { |author| export_author(author) })
+    render(json: authors.map(&:export_attributes))
   end
 
   # POST /authors
@@ -78,10 +78,6 @@ class AuthorsController < ApplicationController
   end
 
   private
-
-  def export_author(author)
-    author.name
-  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_author

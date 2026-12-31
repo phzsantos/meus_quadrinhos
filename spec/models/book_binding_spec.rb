@@ -59,6 +59,14 @@ RSpec.describe(BookBinding, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    it "returns the book binding name" do
+      book_binding = build(:book_binding, name: "Capa dura")
+
+      expect(book_binding.export_attributes).to(eq("Capa dura"))
+    end
+  end
+
   describe "friendly_id" do
     it "generates slug from name" do
       book_binding = create(:book_binding, name: "Capa cartão")

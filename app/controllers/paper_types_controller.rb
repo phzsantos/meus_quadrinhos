@@ -37,7 +37,7 @@ class PaperTypesController < ApplicationController
   def export
     paper_types = PaperType.order(:created_at)
 
-    render(json: paper_types.map { |paper_type| export_paper_type(paper_type) })
+    render(json: paper_types.map(&:export_attributes))
   end
 
   # POST /paper_types
@@ -78,10 +78,6 @@ class PaperTypesController < ApplicationController
   end
 
   private
-
-  def export_paper_type(paper_type)
-    paper_type.name
-  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_paper_type

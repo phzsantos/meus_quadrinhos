@@ -37,7 +37,7 @@ class BookBindingsController < ApplicationController
   def export
     book_bindings = BookBinding.order(:created_at)
 
-    render(json: book_bindings.map { |book_binding| export_book_binding(book_binding) })
+    render(json: book_bindings.map(&:export_attributes))
   end
 
   # POST /book_bindings
@@ -78,10 +78,6 @@ class BookBindingsController < ApplicationController
   end
 
   private
-
-  def export_book_binding(book_binding)
-    book_binding.name
-  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_book_binding

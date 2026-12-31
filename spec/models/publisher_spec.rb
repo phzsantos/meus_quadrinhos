@@ -59,6 +59,14 @@ RSpec.describe(Publisher, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    it "returns the publisher name" do
+      publisher = build(:publisher, name: "Panini")
+
+      expect(publisher.export_attributes).to(eq("Panini"))
+    end
+  end
+
   describe "friendly_id" do
     it "generates slug from name" do
       publisher = create(:publisher, name: "Panini")

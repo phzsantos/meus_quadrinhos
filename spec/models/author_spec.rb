@@ -61,6 +61,14 @@ RSpec.describe(Author, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    it "returns the author name" do
+      author = build(:author, name: "Alan Moore")
+
+      expect(author.export_attributes).to(eq("Alan Moore"))
+    end
+  end
+
   describe "friendly_id" do
     it "generates slug from name" do
       author = create(:author, name: "Alan Moore")

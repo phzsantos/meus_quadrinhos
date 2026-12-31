@@ -61,6 +61,14 @@ RSpec.describe(Character, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    it "returns the character name" do
+      character = build(:character, name: "Wolverine")
+
+      expect(character.export_attributes).to(eq("Wolverine"))
+    end
+  end
+
   describe "friendly_id" do
     it "generates slug from name" do
       character = create(:character, name: "Bruce Wayne")

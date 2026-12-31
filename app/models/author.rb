@@ -15,4 +15,8 @@ class Author < ApplicationRecord
   def should_generate_new_friendly_id?
     name_changed?
   end
+
+  def export_attributes
+    name
+  end
 end

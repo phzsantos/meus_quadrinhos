@@ -37,7 +37,7 @@ class CharactersController < ApplicationController
   def export
     characters = Character.order(:created_at)
 
-    render(json: characters.map { |character| export_character(character) })
+    render(json: characters.map(&:export_attributes))
   end
 
   # POST /characters
@@ -78,10 +78,6 @@ class CharactersController < ApplicationController
   end
 
   private
-
-  def export_character(character)
-    character.name
-  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_character

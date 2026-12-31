@@ -59,6 +59,21 @@ RSpec.describe(Collection, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    it "builds the seed payload" do
+      collection = build(
+        :collection,
+        name: "Justiceiro 3ª Série",
+        link_guia_dos_quadrinhos: "http://example.com/justiceiro",
+      )
+
+      expect(collection.export_attributes).to(eq(
+        name: "Justiceiro 3ª Série",
+        link_guia_dos_quadrinhos: "http://example.com/justiceiro",
+      ))
+    end
+  end
+
   describe "friendly_id" do
     it "generates slug from name" do
       collection = create(:collection, name: "Justiceiro: Deluxe")

@@ -37,7 +37,7 @@ class PublicationTypesController < ApplicationController
   def export
     publication_types = PublicationType.order(:created_at)
 
-    render(json: publication_types.map { |publication_type| export_publication_type(publication_type) })
+    render(json: publication_types.map(&:export_attributes))
   end
 
   # POST /publication_types
@@ -78,10 +78,6 @@ class PublicationTypesController < ApplicationController
   end
 
   private
-
-  def export_publication_type(publication_type)
-    publication_type.name
-  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_publication_type

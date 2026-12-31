@@ -59,6 +59,14 @@ RSpec.describe(PaperType, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    it "returns the paper type name" do
+      paper_type = build(:paper_type, name: "Couchê")
+
+      expect(paper_type.export_attributes).to(eq("Couchê"))
+    end
+  end
+
   describe "friendly_id" do
     it "generates slug from name" do
       paper_type = create(:paper_type, name: "Couchê")

@@ -59,6 +59,14 @@ RSpec.describe(PublicationType, type: :model) do
     end
   end
 
+  describe "#export_attributes" do
+    it "returns the publication type name" do
+      publication_type = build(:publication_type, name: "Mangá")
+
+      expect(publication_type.export_attributes).to(eq("Mangá"))
+    end
+  end
+
   describe "friendly_id" do
     it "generates slug from name" do
       publication_type = create(:publication_type, name: "HQ")
