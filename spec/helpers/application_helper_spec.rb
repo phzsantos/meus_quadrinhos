@@ -119,6 +119,62 @@ RSpec.describe(ApplicationHelper, type: :helper) do
 
         expect(helper.page_title).to(eq("Novo | Autor | Meus Quadrinhos"))
       end
+
+      it "uses the localized comic name on new" do
+        allow(helper).to(receive(:controller_name).and_return("comics"))
+        allow(helper).to(receive(:action_name).and_return("new"))
+        assign(:comic, Comic.new)
+
+        expect(helper.page_title).to(eq("Novo | Quadrinho | Meus Quadrinhos"))
+      end
+
+      it "uses the localized collection name on new" do
+        allow(helper).to(receive(:controller_name).and_return("collections"))
+        allow(helper).to(receive(:action_name).and_return("new"))
+        assign(:collection, Collection.new)
+
+        expect(helper.page_title).to(eq("Novo | Coleção | Meus Quadrinhos"))
+      end
+
+      it "uses the localized character name on new" do
+        allow(helper).to(receive(:controller_name).and_return("characters"))
+        allow(helper).to(receive(:action_name).and_return("new"))
+        assign(:character, Character.new)
+
+        expect(helper.page_title).to(eq("Novo | Personagem | Meus Quadrinhos"))
+      end
+
+      it "uses the localized publisher name on new" do
+        allow(helper).to(receive(:controller_name).and_return("publishers"))
+        allow(helper).to(receive(:action_name).and_return("new"))
+        assign(:publisher, Publisher.new)
+
+        expect(helper.page_title).to(eq("Novo | Editora | Meus Quadrinhos"))
+      end
+
+      it "uses the localized book binding name on new" do
+        allow(helper).to(receive(:controller_name).and_return("book_bindings"))
+        allow(helper).to(receive(:action_name).and_return("new"))
+        assign(:book_binding, BookBinding.new)
+
+        expect(helper.page_title).to(eq("Novo | Encadernação | Meus Quadrinhos"))
+      end
+
+      it "uses the localized paper type name on new" do
+        allow(helper).to(receive(:controller_name).and_return("paper_types"))
+        allow(helper).to(receive(:action_name).and_return("new"))
+        assign(:paper_type, PaperType.new)
+
+        expect(helper.page_title).to(eq("Novo | Papel | Meus Quadrinhos"))
+      end
+
+      it "uses the localized publication type name on new" do
+        allow(helper).to(receive(:controller_name).and_return("publication_types"))
+        allow(helper).to(receive(:action_name).and_return("new"))
+        assign(:publication_type, PublicationType.new)
+
+        expect(helper.page_title).to(eq("Novo | Tipo de HQ | Meus Quadrinhos"))
+      end
     end
 
     context "on authentication pages" do

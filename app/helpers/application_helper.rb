@@ -55,7 +55,7 @@ module ApplicationHelper
   end
 
   def current_model_label
-    controller_name.classify.constantize.model_name.human
+    t("activerecord.models.#{controller_name.singularize}")
   end
 
   def authentication_page?
